@@ -767,7 +767,8 @@ function montarNav(){
   const obs = new IntersectionObserver(ents => {
     ents.forEach(en => { if(en.isIntersecting){
       links.forEach(a => a.classList.toggle("ativo", a.getAttribute("href")==="#"+en.target.id));
-      const at = $("#navLinks a.ativo"); if(at) at.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});
+      const at = $("#navLinks a.ativo"), box = $("#navLinks");
+      if(at) box.scrollTo({left: at.offsetLeft - box.offsetLeft - (box.clientWidth - at.offsetWidth)/2, behavior:"smooth"});
     }});
   }, {rootMargin:"-45% 0px -50% 0px"});
   $$("section.secao").forEach(s => obs.observe(s));
