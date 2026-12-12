@@ -102,6 +102,7 @@ main{overflow-x:clip}
 .etq{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;background:#eaf3e2;color:var(--verde-escuro);border:1.5px solid #c9e0b8;white-space:nowrap}
 .etq.magda{background:#fde5df;color:var(--vermelho-escuro);border-color:#f2b8aa}
 .etq.mm{background:#e3f1f8;color:#1f5a73;border-color:#acd5e6}
+.etq.mn{background:#eaf3e2;color:var(--verde-escuro);border-color:#c9e0b8}
 .etq.def{background:#f1ece4;color:#7a6650;border-color:#ddd0bd}
 
 /* Infos rápidas */
@@ -148,6 +149,20 @@ main{overflow-x:clip}
 .check input:focus-visible{outline:3px solid var(--ceu-forte);outline-offset:2px}
 .mini-prog{font-size:.8rem;font-weight:800;color:var(--verde-escuro);margin-left:auto;background:#eaf3e2;padding:2px 9px;border-radius:999px;white-space:nowrap}
 
+/* Listas simples */
+.lista{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.lista li{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-bottom:1.5px dashed var(--linha)}
+.lista li:last-child{border-bottom:0}
+.lista li>span:first-child{flex:none;width:22px;text-align:center}
+.res-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:12px}
+.res-mini div{background:#fffaf0;border:1.5px solid var(--linha);border-radius:12px;padding:8px 4px}
+.res-mini b{display:block;font-family:var(--titulo);font-size:1.5rem;color:var(--vermelho);font-weight:400}
+.res-mini small{font-weight:700;color:var(--tinta-suave);font-size:.75rem}
+.convite-box{display:grid;gap:18px;margin-top:18px;align-items:start}
+@media(min-width:760px){.convite-box{grid-template-columns:280px 1fr}}
+.convite{margin:0 auto;max-width:300px;background:#fff;padding:10px 10px 6px;border-radius:14px;box-shadow:var(--sombra);transform:rotate(-2deg);border:2px solid var(--linha)}
+.convite img{border-radius:8px;width:100%;cursor:zoom-in}
+.convite figcaption{text-align:center;font-weight:700;font-size:.85rem;color:var(--tinta-suave);padding-top:6px}
 /* Bolo */
 .bolo{display:grid;gap:18px;align-items:start}
 @media(min-width:760px){.bolo{grid-template-columns:300px 1fr}}
@@ -254,7 +269,7 @@ footer small{display:block;opacity:.9;font-weight:600;margin-top:6px}
       <div class="faixa-idade" id="faixaIdade">Emanuel</div>
     </div>
     <h1>Fazendinha<span>do Emanuel</span></h1>
-    <p class="sub">Tudo o que a equipe precisa saber para a festa: cardápio, doces, lembrancinhas, decoração e quem cuida de cada coisa.</p>
+    <p class="sub">1 aninho · Terça, 29 de dezembro, 18:30 · Fazenda Santa Rita</p>
   </div>
   <div class="paisagem" aria-hidden="true">
     <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
@@ -290,8 +305,7 @@ footer small{display:block;opacity:.9;font-weight:600;margin-top:6px}
       <a href="#decoracao">Decoração</a>
       <a href="#equipe">Quem faz o quê</a>
       <a href="#cronograma">Cronograma</a>
-      <a href="#orcamento">Orçamento</a>
-      <a href="#pendencias">Pendências</a>
+      <a href="#pendencias">Providenciar</a>
       <a href="#galeria">Fotos</a>
     </div>
     <button class="btn-share" id="btnShare" type="button" aria-label="Compartilhar página">🔗 <span class="sr">Compartilhar</span></button>
@@ -307,12 +321,14 @@ footer small{display:block;opacity:.9;font-weight:600;margin-top:6px}
     <div class="infos" id="infos"></div>
     <div id="contagemBox"></div>
     <div class="acoes" id="acoesFesta"></div>
-    <div class="progresso card" style="margin-top:18px">
-      <div class="leg"><span>✅ Progresso geral da organização</span><span id="progTxt">0%</span></div>
-      <div class="barra"><i id="progBar"></i></div>
-      <p style="margin:10px 0 0;font-size:.85rem;color:var(--tinta-suave);font-weight:600">As marcações dos checklists e os valores do orçamento ficam salvos <strong>neste aparelho</strong>. Cada organizador vê o próprio progresso.</p>
+    <div class="convite-box">
+      <figure class="convite"><img src="convite.jpg" alt="Convite: Fazendinha do Emanuel, 1 aninho, 29 de dezembro, terça, 18:30, Fazenda Santa Rita" data-lb="8"><figcaption>Convite oficial</figcaption></figure>
+      <div class="grade">
+        <div class="card"><h3>💌 Convite</h3><p style="margin:0">“Venha comemorar comigo o meu <strong>1 aninho</strong>.”</p>
+          <ul class="lista" style="margin-top:10px"><li><span>📅</span><span><strong>Terça, 29 de dezembro</strong>, às <strong>18:30</strong></span></li><li><span>📍</span><span><strong>Fazenda Santa Rita</strong></span></li><li><span>📞</span><span>Presença confirmada <strong>com a mamãe</strong> do Emanuel</span></li></ul></div>
+        <p class="nota info" style="margin:0"><strong>Convidados:</strong> confirmação com a mamãe. As 100 porções de caldo são uma referência de planejamento, não o número de convidados.</p>
+      </div>
     </div>
-    <p class="nota info" style="margin-top:14px"><strong>Convidados:</strong> a confirmar. As 100 porções de caldo são uma referência de planejamento, não o número confirmado de convidados.</p>
   </div>
 </section>
 
@@ -327,21 +343,20 @@ footer small{display:block;opacity:.9;font-weight:600;margin-top:6px}
       </div>
       <div class="grade">
         <div class="card">
-          <h3>🌭 Cachorro-quente <span class="mini-prog" data-prog="cq"></span></h3>
+          <h3>🌭 Cachorro-quente</h3>
           <p style="margin:-4px 0 8px;color:var(--tinta-suave);font-weight:700">150 unidades</p>
-          <ul class="check" data-grupo="cq"></ul>
+          <ul class="lista" data-grupo="cq"></ul>
         </div>
         <div class="card">
-          <h3>🍕 Mini pizza <span class="mini-prog" data-prog="mp"></span></h3>
+          <h3>🍕 Mini pizza</h3>
           <p style="margin:-4px 0 8px;color:var(--tinta-suave);font-weight:700">100 unidades</p>
-          <ul class="check" data-grupo="mp"></ul>
+          <ul class="lista" data-grupo="mp"></ul>
         </div>
-        <p class="nota"><strong>A confirmar:</strong> peso do pacote de trigo, tamanho dos molhos e das calabresas, ingredientes complementares e rendimento das receitas. Os ingredientes do caldo ainda não foram informados.</p>
       </div>
     </div>
     <div class="grade g2" style="margin-top:16px">
       <div class="nota info"><strong>Total previsto:</strong> 350 porções salgadas (150 cachorros-quentes + 100 porções de caldo + 100 mini pizzas), além de pipoca, bolo, cupcakes e brigadeiros.</div>
-      <div class="nota info"><strong>Refrigerante:</strong> 20 unidades. Dá 40 litros só se forem garrafas de 2 L.</div>
+      <div class="nota info"><strong>Refrigerante:</strong> 20 garrafas de 2 L, total de 40 litros.</div>
     </div>
   </div>
 </section>
@@ -359,7 +374,7 @@ footer small{display:block;opacity:.9;font-weight:600;margin-top:6px}
         <div class="card">
           <h3>🎂 Como é o bolo</h3>
           <p style="margin:0">Dois andares: base com <strong>manchas de vaquinha</strong> e andar <strong>azul-claro</strong>, com moinho, celeiro, animais, trator e cerca. Trocar o nome do modelo para <strong>Emanuel</strong>.</p>
-          <p class="nota" style="margin:12px 0 0">O número <strong>1</strong> aparece no modelo. Confirmar a idade que vai no topo do bolo.</p>
+          <p class="nota info" style="margin:12px 0 0">O número <strong>1</strong> do topo fica: o Emanuel faz <strong>1 aninho</strong>.</p>
         </div>
         <div class="card">
           <h3>🍬 Doces e responsáveis</h3>
@@ -371,16 +386,14 @@ footer small{display:block;opacity:.9;font-weight:600;margin-top:6px}
             <li class="item"><span class="emoji">🎀</span><span class="nome">Embalagens dos brigadeiros</span><span class="qtd">—</span><span class="etq mm">Magalí e Marinara</span></li>
           </ul>
         </div>
-        <div class="card calc">
-          <h3>🧮 Calculadora de brigadeiros</h3>
-          <label for="peso" style="font-weight:800">Peso de cada brigadeiro: <span id="pesoTxt" style="color:var(--vermelho)">15 g</span></label>
-          <input type="range" id="peso" min="8" max="25" step="1" value="15">
-          <div class="res">
-            <div><b id="rTotal">266</b><small>brigadeiros no total (4 kg)</small></div>
-            <div><b id="rSabor">133</b><small>de cada sabor</small></div>
-            <div><b id="rForm">300</b><small>forminhas sugeridas</small></div>
-          </div>
-          <p style="margin:0;font-size:.82rem;color:var(--tinta-suave);font-weight:600">Rendimento teórico, sujeito a perdas. Referência do planejamento: 10 g → 400 · 15 g → 266 · 20 g → 200.</p>
+        <div class="card">
+          <h3>🍫 Rendimento dos brigadeiros (4 kg)</h3>
+          <ul class="lista-itens">
+            <li class="item"><span class="emoji">⚖️</span><span class="nome">10 g cada</span><span class="qtd">400<small>brigadeiros</small></span></li>
+            <li class="item"><span class="emoji">⚖️</span><span class="nome">15 g cada<small>133 de cada sabor</small></span><span class="qtd">266<small>brigadeiros</small></span></li>
+            <li class="item"><span class="emoji">⚖️</span><span class="nome">20 g cada</span><span class="qtd">200<small>brigadeiros</small></span></li>
+          </ul>
+          <p style="margin:10px 0 0;font-size:.85rem;color:var(--tinta-suave);font-weight:600">Sugestão: 300 forminhas se os brigadeiros forem de 15 g. Rendimento teórico, sujeito a perdas.</p>
         </div>
       </div>
     </div>
@@ -395,13 +408,12 @@ footer small{display:block;opacity:.9;font-weight:600;margin-top:6px}
     <div class="total-faixa"><span>Total de lembrancinhas <small style="opacity:.85">(unidades, não convidados)</small></span><b>230</b></div>
     <div class="grade g2" style="margin-top:16px">
       <div class="card">
-        <h3>📦 Preparação e distribuição <span class="mini-prog" data-prog="lb"></span></h3>
-        <ul class="check" data-grupo="lb"></ul>
+        <h3>📦 Preparação e entrega</h3>
+        <ul class="lista" data-grupo="lb"></ul>
       </div>
       <div class="grade">
-        <p class="nota"><strong>Distribuição a definir:</strong> são 10 bolas e 20 pintinhos. Ainda não está confirmado se cada criança recebe os dois.</p>
-        <p class="nota alerta"><strong>Pintinhos:</strong> confirmar se são brinquedos ou animais vivos. Se forem vivos, rever a entrega pensando no bem-estar dos animais e na supervisão.</p>
-        <p class="nota alerta"><strong>Segurança:</strong> conferir a indicação de idade dos brinquedos e evitar oferecer pipoca às crianças pequenas, pelo risco de engasgo.</p>
+        <div class="card"><h3>🍉🐥 Bolas e pintinhos</h3><p style="margin:0">Cada criança de até 5 anos recebe <strong>uma bola ou um pintinho</strong>.</p>
+          <div class="res-mini"><div><b>10</b><small>bolas</small></div><div><b>+ 20</b><small>pintinhos</small></div><div><b>= 30</b><small>crianças até 5 anos</small></div></div></div>
       </div>
     </div>
   </div>
@@ -430,8 +442,8 @@ footer small{display:block;opacity:.9;font-weight:600;margin-top:6px}
           <p style="margin:12px 0 0">Em harmonia com o bolo. Usar a foto do Emanuel de vaqueirinho como referência para o painel ou porta-retrato. Elementos complementares: cercas, celeiro, animais e tecidos xadrez.</p>
         </div>
         <div class="card">
-          <h3>🔨 Montagem <span class="mini-prog" data-prog="dc"></span></h3>
-          <ul class="check" data-grupo="dc"></ul>
+          <h3>🔨 Montagem</h3>
+          <ul class="lista" data-grupo="dc"></ul>
         </div>
       </div>
     </div>
@@ -455,31 +467,14 @@ footer small{display:block;opacity:.9;font-weight:600;margin-top:6px}
   </div>
 </section>
 
-<!-- 07 · ORÇAMENTO -->
-<section class="secao" id="orcamento">
-  <div class="wrap">
-    <div class="cab"><div class="num">07</div><div><h2>Orçamento</h2><p>Preencha conforme as compras e encomendas</p></div></div>
-    <div class="card" style="overflow-x:auto">
-      <table class="orc">
-        <thead><tr><th>Categoria</th><th style="text-align:right">Previsto (R$)</th><th style="text-align:right">Real (R$)</th></tr></thead>
-        <tbody id="orcBody"></tbody>
-        <tfoot><tr><td>Total</td><td id="totPrev">R$ 0,00</td><td id="totReal">R$ 0,00</td></tr>
-        <tr><td colspan="3" style="font-family:var(--sans);font-size:.95rem" id="difTxt"></td></tr></tfoot>
-      </table>
-      <p style="margin:6px 0 0;font-size:.85rem;color:var(--tinta-suave);font-weight:600">Não duplique itens que já entram em outro custo. Os valores ficam salvos só neste aparelho.</p>
-    </div>
-  </div>
-</section>
-
 <!-- 08 · PENDÊNCIAS -->
 <section class="secao" id="pendencias">
   <div class="wrap">
-    <div class="cab"><div class="num">08</div><div><h2>Pendências</h2><p>Estrutura e conferência final</p></div></div>
+    <div class="cab"><div class="num">07</div><div><h2>O que providenciar</h2><p>Estrutura e conferência antes da festa</p></div></div>
     <div class="grade g2">
-      <div class="card"><h3>🧺 Estrutura <span class="mini-prog" data-prog="es"></span></h3><ul class="check" data-grupo="es"></ul></div>
-      <div class="card"><h3>📋 Conferência final <span class="mini-prog" data-prog="cf"></span></h3><ul class="check" data-grupo="cf"></ul></div>
+      <div class="card"><h3>🧺 Estrutura</h3><ul class="lista" data-grupo="es"></ul></div>
+      <div class="card"><h3>📋 Conferir antes da festa</h3><ul class="lista" data-grupo="cf"></ul></div>
     </div>
-    <div class="acoes"><button class="btn sec" type="button" id="btnLimpar">↺ Desmarcar tudo neste aparelho</button></div>
   </div>
 </section>
 
@@ -497,7 +492,7 @@ footer small{display:block;opacity:.9;font-weight:600;margin-top:6px}
 <footer>
   <img src="emanuel-fazenda-rosto.jpg" alt="">
   Feito com carinho para a festa do Emanuel 🐄🌾
-  <small>As propostas de cronograma, segurança, estrutura e visual são sugestões. Campos não definidos continuam em aberto.</small>
+  <small>As propostas de cronograma, estrutura e visual são sugestões.</small>
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
@@ -520,11 +515,11 @@ footer small{display:block;opacity:.9;font-weight:600;margin-top:6px}
    idade:   texto da faixa sobre a foto (ex.: "1 aninho")
    ========================================================= */
 const FESTA = {
-  data: "",
-  horario: "",
-  local: "",
+  data: "2026-12-29",
+  horario: "18:30",
+  local: "Fazenda Santa Rita",
   mapa: "",
-  idade: ""
+  idade: "1 aninho"
 };
 
 /* ---------------- Dados do planejamento ---------------- */
@@ -534,7 +529,7 @@ const CARDAPIO = [
   {e:"🍲", n:"Caldo", q:"100", u:"porções", r:"magda"},
   {e:"🍕", n:"Mini pizza", q:"100", u:"unidades", r:"mm"},
   {e:"🍿", n:"Pipoca", q:"4", u:"pacotes", r:"magda"},
-  {e:"🥤", n:"Refrigerante", q:"20", u:"unidades", r:"magda"},
+  {e:"🥤", n:"Refrigerante", q:"20", u:"garrafas de 2 L", r:"magda"},
   {e:"🧁", n:"Cupcake", q:"11", u:"unidades", r:"magda"},
   {e:"🍫", n:"Brigadeiro de chocolate", q:"2 kg", r:"magda"},
   {e:"🥥", n:"Brigadeiro de coco", q:"2 kg", r:"magda"}
@@ -548,24 +543,25 @@ const LEMBRANCINHAS = [
   {e:"🛍️", n:"Sacolinha", p:"Crianças e adolescentes", q:50}
 ];
 const DECOR = [
-  {e:"🌾", n:"Bolas de capim", q:"3", r:"def"},
-  {e:"🐴", n:"Sela de cavalo", q:"1", r:"def"},
-  {e:"☸️", n:"Roda de madeira para ornamentação", q:"1", r:"def"},
-  {e:"🪵", n:"Rodas de madeira para mesa", q:"3", r:"def"},
-  {e:"🥫", n:"Latas para centros de mesa", q:"A definir", r:"magda"}
+  {e:"🌾", n:"Bolas de capim", q:"3", r:"mn"},
+  {e:"🐴", n:"Sela de cavalo", q:"1", r:"mn"},
+  {e:"☸️", n:"Roda de madeira para ornamentação", q:"1", r:"mn"},
+  {e:"🪵", n:"Rodas de madeira para mesa", q:"3", r:"mn"},
+  {e:"🥫", n:"Latas para centros de mesa", q:"—", r:"mn"}
 ];
 const CHECKLISTS = {
   cq:["150 pães pequenos","2 kg de carne moída","3 kg de salsicha","3 pacotes de molho de tomate"],
-  mp:["1 pacote de farinha de trigo","1 litro de creme de leite","3 calabresas"],
-  lb:["Conferir as quantidades recebidas de cada item","Definir o conteúdo das sacolinhas e a personalização dos cofres","Preparar e fechar os potes de doce de leite e de pipoca colorida","Separar bolas e pintinhos conforme a idade dos convidados","Organizar etiquetas, embalagens e a mesa de entrega","Confirmar quantas crianças até 5 anos, crianças maiores, adolescentes e adultos estarão presentes"],
+  mp:["1 pacote de farinha de trigo (1 kg)","1 litro de creme de leite","3 calabresas"],
+  lb:["Conferir as quantidades recebidas de cada item","Definir o conteúdo das sacolinhas e a personalização dos cofres","Preparar e fechar os potes de doce de leite e de pipoca colorida","Separar bolas e pintinhos (uma bola ou um pintinho para cada criança até 5 anos)","Organizar etiquetas, embalagens e a mesa de entrega","Saber quantas crianças até 5 anos, crianças maiores, adolescentes e adultos vão (confirmação com a mamãe)"],
   dc:["Definir a montagem do painel, da mesa principal e dos centros de mesa","Conferir a estabilidade das rodas e da sela; manter o capim longe de chamas","Definir a quantidade de mesas, latas e materiais de acabamento"],
-  es:["Data, horário, local e lista de convidados","Mesas, cadeiras, toalhas, copos, pratos, colheres e guardanapos","Recipientes para o caldo, pegadores, bandejas e saquinhos de pipoca","Água, gelo, velas, armazenamento refrigerado e transporte","Responsáveis pela montagem, serviço e limpeza"],
-  cf:["Cardápio e quantidades confirmados","Todos os ingredientes e embalagens conferidos","230 lembrancinhas conferidas e separadas","Decoração e referência do bolo alinhadas","Responsáveis e horários de entrega definidos","Orçamento atualizado"]
+  es:["Lista de convidados (confirmação com a mamãe)","Mesas, cadeiras, toalhas, copos, pratos, colheres e guardanapos","Recipientes para o caldo, pegadores, bandejas e saquinhos de pipoca","Água, gelo, velas, armazenamento refrigerado e transporte","Responsáveis pela montagem, serviço e limpeza"],
+  cf:["Cardápio e quantidades confirmados","Todos os ingredientes e embalagens conferidos","230 lembrancinhas conferidas e separadas","Decoração e referência do bolo alinhadas","Responsáveis e horários de entrega definidos"]
 };
 const PESSOAS = {
-  magda:{nome:"Magda", cor:"#c8412f", tarefas:["Bolo de 4 kg","150 cachorros-quentes","100 porções de caldo","4 pacotes de pipoca","20 refrigerantes","11 cupcakes","2 kg de brigadeiro de chocolate","2 kg de brigadeiro de coco","Latas dos centros de mesa"]},
+  magda:{nome:"Magda", cor:"#c8412f", tarefas:["Bolo de 4 kg","150 cachorros-quentes","100 porções de caldo","4 pacotes de pipoca","20 refrigerantes","11 cupcakes","2 kg de brigadeiro de chocolate","2 kg de brigadeiro de coco"]},
   mm:{nome:"Magalí e Marinara", cor:"#3f87a6", tarefas:["100 mini pizzas","Embalagens dos brigadeiros","Todas as 230 lembrancinhas"]},
-  def:{nome:"A definir", cor:"#9a8670", tarefas:["Montagem da ornamentação (capim, sela, rodas)","Serviço dos alimentos","Recepção","Limpeza","Desmontagem"]}
+  mn:{nome:"Magda e Nildo", cor:"#5a9a3e", tarefas:["3 bolas de capim","Sela de cavalo","Roda de madeira para ornamentação","3 rodas de madeira para mesa","Latas dos centros de mesa"]},
+  def:{nome:"A definir", cor:"#9a8670", tarefas:["Montagem da decoração","Serviço dos alimentos","Recepção","Limpeza","Desmontagem"]}
 };
 const CRONOGRAMA = [
   ["7 a 15 dias antes","Confirmar convidados, local, orçamento, encomendas e decoração."],
@@ -574,7 +570,6 @@ const CRONOGRAMA = [
   ["Dia da festa","Montar as mesas, finalizar os alimentos, gelar as bebidas, conferir as lembrancinhas e organizar o serviço."],
   ["Depois da festa","Recolher os materiais, limpar o espaço e conferir as despesas."]
 ];
-const ORCAMENTO = ["Bolo e cupcakes","Cachorro-quente","Caldo","Mini pizzas","Pipoca e refrigerantes","Brigadeiros e embalagens","Lembrancinhas","Ornamentação e centros de mesa","Descartáveis e estrutura","Outros"];
 const FOTOS = [
   ["vaqueirinho-7-meses.jpg","Emanuel · 7 meses"],
   ["fazenda-7-meses.jpg","Emanuel · 7 meses"],
@@ -583,16 +578,13 @@ const FOTOS = [
   ["dino-5-meses-c.jpg","Emanuel · 5 meses"],
   ["dino-5-meses-d.jpg","Emanuel · 5 meses"],
   ["dino-5-meses-e.jpg","Emanuel · 5 meses"],
-  ["modelo-bolo.jpg","Modelo de bolo enviado"]
+  ["modelo-bolo.jpg","Modelo de bolo enviado"],
+  ["convite.jpg","Convite da festa"]
 ];
 
 /* ---------------- Utilidades ---------------- */
 const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
-const store = {
-  get(k, d){ try{ const v = localStorage.getItem("fazEmanuel:"+k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem("fazEmanuel:"+k, JSON.stringify(v)); }catch(e){} }
-};
 const etq = r => `<span class="etq ${r}">${PESSOAS[r].nome}</span>`;
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2200); }
 const brl = n => n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
@@ -657,59 +649,11 @@ function montarListas(){
     `<button type="button" data-lb="${i}" aria-label="Ampliar foto: ${txt}"><img src="${src}" alt="${txt}" loading="lazy"><span>${txt}</span></button>`).join("");
 }
 
-/* ---------------- Checklists com progresso ---------------- */
-const marcados = store.get("checks", {});
+/* ---------------- Listas simples ---------------- */
 function montarChecks(){
-  $$("ul.check").forEach(ul => {
-    const g = ul.dataset.grupo;
-    ul.innerHTML = CHECKLISTS[g].map((t,i) => {
-      const id = `${g}-${i}`;
-      return `<li><label><input type="checkbox" data-id="${id}" ${marcados[id]?"checked":""}><span>${t}</span></label></li>`;
-    }).join("");
+  $$("ul.lista[data-grupo]").forEach(ul => {
+    ul.innerHTML = CHECKLISTS[ul.dataset.grupo].map(t => `<li><span>🌾</span><span>${t}</span></li>`).join("");
   });
-  document.addEventListener("change", e => {
-    if(!e.target.matches("ul.check input")) return;
-    marcados[e.target.dataset.id] = e.target.checked;
-    store.set("checks", marcados); atualizarProgresso();
-  });
-  $("#btnLimpar").onclick = () => {
-    if(!confirmarLimpeza()) return;
-    for(const k in marcados) delete marcados[k];
-    store.set("checks", marcados);
-    $$("ul.check input").forEach(i => i.checked=false);
-    atualizarProgresso(); toast("Checklists desmarcados");
-  };
-}
-let limparArmado = false;
-function confirmarLimpeza(){
-  // confirmação em dois toques, sem janela do navegador
-  if(limparArmado){ limparArmado=false; $("#btnLimpar").textContent="↺ Desmarcar tudo neste aparelho"; return true; }
-  limparArmado = true; $("#btnLimpar").textContent = "Toque de novo para confirmar";
-  setTimeout(()=>{ limparArmado=false; $("#btnLimpar").textContent="↺ Desmarcar tudo neste aparelho"; }, 4000);
-  return false;
-}
-function atualizarProgresso(){
-  let tot=0, ok=0;
-  for(const g in CHECKLISTS){
-    const n = CHECKLISTS[g].length; const f = CHECKLISTS[g].filter((_,i)=>marcados[`${g}-${i}`]).length;
-    tot+=n; ok+=f;
-    $$(`[data-prog="${g}"]`).forEach(el => el.textContent = `${f}/${n}`);
-  }
-  const p = Math.round(ok/tot*100);
-  $("#progBar").style.width = p+"%"; $("#progTxt").textContent = `${p}% · ${ok} de ${tot} itens`;
-}
-
-/* ---------------- Calculadora de brigadeiros ---------------- */
-function montarCalc(){
-  const r = $("#peso");
-  const calc = () => {
-    const g = +r.value;
-    const porSabor = Math.floor(2000/g), total = porSabor*2;
-    $("#pesoTxt").textContent = g+" g";
-    $("#rTotal").textContent = total; $("#rSabor").textContent = porSabor;
-    $("#rForm").textContent = Math.ceil(total*1.1/50)*50;
-  };
-  r.addEventListener("input", calc); calc();
 }
 
 /* ---------------- Equipe ---------------- */
@@ -725,25 +669,6 @@ function montarEquipe(){
   };
   $("#filtros").addEventListener("click", e => { const b=e.target.closest("[data-f]"); if(b){ filtro=b.dataset.f; render(); } });
   render();
-}
-
-/* ---------------- Orçamento ---------------- */
-function montarOrcamento(){
-  const dados = store.get("orc", {});
-  $("#orcBody").innerHTML = ORCAMENTO.map((c,i) =>
-    `<tr><td>${c}</td>
-      <td><input inputmode="decimal" placeholder="0,00" data-o="p${i}" value="${dados["p"+i]||""}" aria-label="${c}: previsto"></td>
-      <td><input inputmode="decimal" placeholder="0,00" data-o="r${i}" value="${dados["r"+i]||""}" aria-label="${c}: real"></td></tr>`).join("");
-  const num = v => { if(!v) return 0; v = String(v).replace(/[^\d,.-]/g,""); if(v.includes(",")) v=v.replace(/\./g,"").replace(",","."); return parseFloat(v)||0; };
-  const soma = () => {
-    let p=0, r=0;
-    $$("#orcBody input").forEach(i => { const v=num(i.value); i.dataset.o[0]==="p" ? p+=v : r+=v; });
-    $("#totPrev").textContent = brl(p); $("#totReal").textContent = brl(r);
-    const d = p - r;
-    $("#difTxt").innerHTML = (p||r) ? `<span class="dif ${d>=0?"pos":"neg"}">${d>=0?"Sobra de "+brl(d)+" em relação ao previsto":"Passou "+brl(-d)+" do previsto"}</span>` : "";
-  };
-  $("#orcBody").addEventListener("input", e => { dados[e.target.dataset.o] = e.target.value; store.set("orc", dados); soma(); });
-  soma();
 }
 
 /* ---------------- Lightbox ---------------- */
@@ -781,7 +706,7 @@ function montarNav(){
   };
 }
 
-montarFesta(); montarListas(); montarChecks(); atualizarProgresso(); montarCalc(); montarEquipe(); montarOrcamento(); montarLightbox(); montarNav();
+montarFesta(); montarListas(); montarChecks(); montarEquipe(); montarLightbox(); montarNav();
 </script>
 </body>
 </html>
