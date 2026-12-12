@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fazendinha do Emanuel</title>
+<meta name="description" content="Informações e organização da festa Fazendinha do Emanuel.">
+<meta name="theme-color" content="#7bc4e2">
+<meta property="og:title" content="Fazendinha do Emanuel">
+<meta property="og:description" content="Organização da festa: cardápio, lembrancinhas, decoração e quem faz o quê.">
+<meta property="og:image" content="img/emanuel-rosto.jpg">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Paleta da Fazendinha (madeira, palha, verde, vermelho, creme, azul-claro)
+   ========================================================= */
+:root{
+  --ceu:#bfe3f2; --ceu-forte:#7bc4e2;
+  --creme:#fff8ea; --papel:#fffdf7;
+  --palha:#f3d27a; --palha-escura:#d9ad45;
+  --madeira:#9a6538; --madeira-escura:#5e3b1e;
+  --vermelho:#c8412f; --vermelho-escuro:#9c2f20;
+  --verde:#5a9a3e; --verde-escuro:#3d6e28; --grama:#8cc152;
+  --tinta:#3a2716; --tinta-suave:#6f5a45;
+  --linha:#ead9b9;
+  --raio:18px;
+  --sombra:0 6px 0 rgba(94,59,30,.12), 0 14px 30px rgba(94,59,30,.10);
+  --sans:"Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --titulo:"Lilita One", "Nunito", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:var(--sans);color:var(--tinta);background:var(--creme);line-height:1.5;-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block}
+button,input{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--titulo);font-weight:400;letter-spacing:.3px;line-height:1.1;margin:0}
+a{color:var(--vermelho-escuro)}
+.wrap{width:min(1100px,100% - 32px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------------- Hero ---------------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(#8fd0ea 0%,var(--ceu) 55%,#e7f5fb 100%);padding:28px 0 0;text-align:center}
+.nuvem{position:absolute;background:#fff;border-radius:999px;opacity:.9;filter:drop-shadow(0 4px 0 rgba(255,255,255,.4))}
+.nuvem::before,.nuvem::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.nuvem::before{width:55%;height:160%;left:15%;bottom:20%}
+.nuvem::after{width:40%;height:120%;right:12%;bottom:30%}
+.n1{width:130px;height:34px;top:40px;left:6%;animation:flutua 26s linear infinite}
+.n2{width:90px;height:26px;top:110px;right:8%;animation:flutua 34s linear infinite reverse}
+.n3{width:70px;height:20px;top:200px;left:18%;opacity:.7}
+@keyframes flutua{0%,100%{transform:translateX(0)}50%{transform:translateX(30px)}}
+.sol{position:absolute;top:22px;right:14%;width:70px;height:70px;border-radius:50%;background:radial-gradient(#ffe58a 55%,#ffd34d);box-shadow:0 0 0 12px rgba(255,229,138,.35),0 0 0 26px rgba(255,229,138,.18)}
+.hero-conteudo{position:relative;z-index:3;padding-bottom:10px}
+.selo{display:inline-flex;align-items:center;gap:8px;background:var(--papel);border:2px solid var(--madeira);color:var(--madeira-escura);font-weight:800;font-size:.85rem;padding:5px 14px;border-radius:999px;box-shadow:0 3px 0 var(--madeira)}
+.foto-moldura{position:relative;width:min(230px,58vw);aspect-ratio:1;margin:18px auto 6px}
+.foto-moldura .aro{position:absolute;inset:0;border-radius:50%;background:
+  repeating-conic-gradient(from 0deg,var(--madeira) 0 8deg,#b07743 8deg 16deg);padding:12px;box-shadow:0 10px 0 rgba(94,59,30,.18),0 18px 30px rgba(94,59,30,.25)}
+.foto-moldura .aro img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:5px solid var(--palha)}
+.foto-moldura .adesivo{position:absolute;width:38%;aspect-ratio:1;right:-10%;bottom:-2%;border-radius:50%;border:4px solid #fff;object-fit:cover;box-shadow:0 6px 14px rgba(0,0,0,.2);transform:rotate(8deg)}
+.foto-moldura .faixa-idade{position:absolute;left:-12%;top:6%;background:var(--vermelho);color:#fff;font-family:var(--titulo);font-size:1.05rem;padding:6px 12px;border-radius:12px;transform:rotate(-10deg);box-shadow:0 4px 0 var(--vermelho-escuro)}
+.hero h1{font-size:clamp(2.3rem,7vw,4rem);color:#fff;text-shadow:0 3px 0 var(--madeira-escura),0 6px 0 rgba(94,59,30,.25);-webkit-text-stroke:1.5px var(--madeira-escura);paint-order:stroke fill;margin-top:8px}
+.hero h1 span{display:block;font-size:.55em;color:var(--palha);-webkit-text-stroke:1px var(--madeira-escura)}
+.hero p.sub{margin:8px auto 0;max-width:520px;font-weight:700;color:var(--madeira-escura)}
+.paisagem{position:relative;z-index:2;height:120px;margin-top:-10px}
+.paisagem svg{position:absolute;bottom:0;left:0;width:100%;height:100%}
+
+/* ---------------- Barra de navegação ---------------- */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,248,234,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:2px solid var(--linha)}
+.nav-in{display:flex;align-items:center;gap:10px;padding:8px 0}
+.nav-avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;border:3px solid var(--palha);flex:none}
+.nav-links{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{flex:none;text-decoration:none;color:var(--madeira-escura);font-weight:800;font-size:.9rem;padding:7px 13px;border-radius:999px;border:2px solid transparent;white-space:nowrap}
+.nav-links a:hover{background:#fbecc9}
+.nav-links a.ativo{background:var(--madeira);color:#fff;border-color:var(--madeira-escura)}
+.btn-share{flex:none;border:2px solid var(--madeira);background:var(--papel);border-radius:999px;padding:6px 12px;font-weight:800;color:var(--madeira-escura);cursor:pointer}
+
+/* ---------------- Seções ---------------- */
+section.secao{padding:46px 0 10px}
+.cab{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.cab .num{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-family:var(--titulo);font-size:1.4rem;color:#fff;background:var(--vermelho);box-shadow:0 4px 0 var(--vermelho-escuro);transform:rotate(-4deg)}
+.cab h2{font-size:clamp(1.6rem,4.5vw,2.2rem);color:var(--madeira-escura)}
+.cab p{margin:2px 0 0;color:var(--tinta-suave);font-weight:600}
+.grade{display:grid;gap:16px}
+.grade>*,.bolo>*{min-width:0}
+main{overflow-x:clip}
+.item .etq{white-space:normal;flex:none;text-align:center;max-width:120px;line-height:1.2}
+@media(min-width:720px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--papel);border:2px solid var(--linha);border-radius:var(--raio);padding:18px;box-shadow:var(--sombra)}
+.card h3{font-size:1.25rem;color:var(--madeira-escura);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card.vaca{background:
+  radial-gradient(ellipse 34px 24px at 92% 12%,#2b2b2b 98%,transparent),
+  radial-gradient(ellipse 20px 26px at 84% 30%,#2b2b2b 98%,transparent),
+  radial-gradient(ellipse 26px 18px at 97% 40%,#2b2b2b 98%,transparent),var(--papel)}
+.nota{background:#fff4d1;border:2px dashed var(--palha-escura);border-radius:14px;padding:12px 14px;font-size:.95rem;color:#6b4a12}
+.nota.alerta{background:#fde8e3;border-color:#e6927f;color:#7a2a1c}
+.nota.info{background:#e6f4fa;border-color:#8fc9e0;color:#1f4f63}
+.nota strong{font-weight:800}
+.etq{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:999px;background:#eaf3e2;color:var(--verde-escuro);border:1.5px solid #c9e0b8;white-space:nowrap}
+.etq.magda{background:#fde5df;color:var(--vermelho-escuro);border-color:#f2b8aa}
+.etq.mm{background:#e3f1f8;color:#1f5a73;border-color:#acd5e6}
+.etq.def{background:#f1ece4;color:#7a6650;border-color:#ddd0bd}
+
+/* Infos rápidas */
+.infos{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:720px){.infos{grid-template-columns:repeat(4,1fr)}}
+.info{background:var(--papel);border:2px solid var(--linha);border-radius:16px;padding:14px;box-shadow:var(--sombra)}
+.info .rot{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-suave)}
+.info .val{font-family:var(--titulo);font-size:1.25rem;color:var(--madeira-escura);margin-top:2px;word-break:break-word}
+.info .val.pend{color:#b29a7d;font-family:var(--sans);font-weight:800;font-size:1rem}
+.info .ico{font-size:1.4rem}
+.contagem{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.contagem div{background:var(--madeira);color:#fff;border-radius:14px;padding:10px 14px;min-width:74px;text-align:center;box-shadow:0 4px 0 var(--madeira-escura)}
+.contagem b{display:block;font-family:var(--titulo);font-size:1.8rem;font-weight:400}
+.contagem small{font-weight:700;opacity:.9}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--madeira-escura);background:var(--palha);color:var(--madeira-escura);font-weight:800;padding:9px 16px;border-radius:12px;cursor:pointer;text-decoration:none;box-shadow:0 3px 0 var(--madeira-escura)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--madeira-escura)}
+.btn.sec{background:var(--papel)}
+
+/* Progresso */
+.progresso{margin-top:18px}
+.barra{height:16px;background:#efe2c7;border-radius:999px;overflow:hidden;border:2px solid var(--linha)}
+.barra i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--verde) 0 12px,var(--grama) 12px 24px);transition:width .5s}
+.progresso .leg{display:flex;justify-content:space-between;font-weight:800;font-size:.9rem;margin-bottom:6px;color:var(--madeira-escura)}
+
+/* Tabelas como cartões */
+.lista-itens{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:#fffaf0;border:1.5px solid var(--linha)}
+.item .emoji{font-size:1.5rem;flex:none;width:34px;text-align:center}
+.item .nome{font-weight:800;flex:1;min-width:0}
+.item .nome small{display:block;font-weight:600;color:var(--tinta-suave);font-size:.82rem}
+.item .qtd{font-family:var(--titulo);color:var(--vermelho);font-size:1.1rem;white-space:nowrap;text-align:right}
+.item .qtd small{display:block;font-family:var(--sans);font-weight:700;font-size:.72rem;color:var(--tinta-suave)}
+
+/* Checklists */
+.check{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:10px;cursor:pointer;transition:background .15s}
+.check label:hover{background:#fbf0d6}
+.check input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:0;border:2.5px solid var(--madeira);border-radius:7px;background:#fff;display:grid;place-items:center;cursor:pointer}
+.check input::after{content:"";width:12px;height:7px;border-left:3.5px solid #fff;border-bottom:3.5px solid #fff;transform:rotate(-45deg) translate(1px,-2px);opacity:0}
+.check input:checked{background:var(--verde);border-color:var(--verde-escuro)}
+.check input:checked::after{opacity:1}
+.check input:checked + span{text-decoration:line-through;color:#a8957d}
+.check input:focus-visible{outline:3px solid var(--ceu-forte);outline-offset:2px}
+.mini-prog{font-size:.8rem;font-weight:800;color:var(--verde-escuro);margin-left:auto;background:#eaf3e2;padding:2px 9px;border-radius:999px;white-space:nowrap}
+
+/* Bolo */
+.bolo{display:grid;gap:18px;align-items:start}
+@media(min-width:760px){.bolo{grid-template-columns:300px 1fr}}
+.bolo figure{margin:0;background:#fff;padding:10px 10px 6px;border-radius:14px;box-shadow:var(--sombra);transform:rotate(-2deg);border:2px solid var(--linha)}
+.bolo figure img{border-radius:8px;width:100%;aspect-ratio:549/894;object-fit:cover;cursor:zoom-in}
+.bolo figcaption{text-align:center;font-weight:700;font-size:.85rem;color:var(--tinta-suave);padding-top:6px}
+.calc{display:grid;gap:12px}
+.calc input[type=range]{width:100%;accent-color:var(--vermelho)}
+.calc .res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.calc .res div{background:#fffaf0;border:1.5px solid var(--linha);border-radius:12px;padding:10px 4px}
+.calc .res b{display:block;font-family:var(--titulo);font-size:1.6rem;color:var(--vermelho);font-weight:400}
+.calc .res small{font-weight:700;color:var(--tinta-suave);font-size:.78rem}
+
+/* Lembrancinhas */
+.lembs{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:720px){.lembs{grid-template-columns:repeat(3,1fr)}}
+.lemb{background:var(--papel);border:2px solid var(--linha);border-radius:16px;padding:14px;text-align:center;box-shadow:var(--sombra)}
+.lemb .e{font-size:2.2rem}
+.lemb b{display:block;font-family:var(--titulo);font-size:2rem;color:var(--vermelho);font-weight:400;line-height:1}
+.lemb .n{font-weight:800;margin-top:4px}
+.lemb .p{font-size:.82rem;color:var(--tinta-suave);font-weight:600}
+.total-faixa{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--madeira);color:#fff;border-radius:14px;padding:12px 18px;box-shadow:0 4px 0 var(--madeira-escura);flex-wrap:wrap}
+.total-faixa b{font-family:var(--titulo);font-size:1.8rem;font-weight:400}
+
+/* Paleta */
+.paleta{display:flex;flex-wrap:wrap;gap:10px}
+.cor{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.8rem;font-weight:800;color:var(--tinta-suave)}
+.cor i{width:52px;height:52px;border-radius:14px;border:2px solid rgba(0,0,0,.1);box-shadow:0 3px 0 rgba(0,0,0,.1)}
+
+/* Equipe */
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filtro{border:2px solid var(--madeira);background:var(--papel);color:var(--madeira-escura);font-weight:800;border-radius:999px;padding:7px 14px;cursor:pointer}
+.filtro[aria-pressed=true]{background:var(--madeira);color:#fff}
+.pessoa{display:flex;gap:14px;align-items:flex-start}
+.pessoa .av{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:var(--titulo);font-size:1.4rem;color:#fff}
+.pessoa ul{margin:6px 0 0;padding-left:18px}
+.pessoa li{margin:3px 0}
+
+/* Cronograma */
+.linha-tempo{position:relative;list-style:none;margin:0;padding:0 0 0 30px}
+.linha-tempo::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:4px;background:repeating-linear-gradient(var(--madeira) 0 10px,transparent 10px 16px);border-radius:2px}
+.linha-tempo li{position:relative;margin-bottom:14px}
+.linha-tempo li::before{content:"";position:absolute;left:-26px;top:16px;width:16px;height:16px;border-radius:50%;background:var(--palha);border:3px solid var(--madeira)}
+.linha-tempo .card{padding:14px 16px}
+.linha-tempo b{font-family:var(--titulo);font-weight:400;font-size:1.15rem;color:var(--vermelho)}
+
+/* Orçamento */
+.orc{width:100%;border-collapse:separate;border-spacing:0 6px}
+.orc th{text-align:left;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--tinta-suave);padding:0 6px}
+.orc td{padding:0 6px}
+.orc td:first-child{font-weight:800;padding:8px 6px}
+.orc input{width:100%;min-width:0;border:2px solid var(--linha);border-radius:10px;padding:8px 10px;background:#fff;text-align:right}
+.orc input:focus{outline:none;border-color:var(--ceu-forte)}
+.orc tfoot td{font-family:var(--titulo);font-size:1.15rem;color:var(--madeira-escura);padding-top:10px;text-align:right}
+.orc tfoot td:first-child{text-align:left}
+.dif{font-weight:800}
+.dif.pos{color:var(--verde-escuro)}.dif.neg{color:var(--vermelho)}
+
+/* Galeria */
+.galeria{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:720px){.galeria{grid-template-columns:repeat(4,1fr)}}
+.galeria button{all:unset;cursor:zoom-in;display:block;background:#fff;padding:7px 7px 30px;border-radius:6px;box-shadow:0 6px 16px rgba(94,59,30,.18);position:relative;transition:transform .2s}
+.galeria button:nth-child(odd){transform:rotate(-1.5deg)}
+.galeria button:nth-child(even){transform:rotate(1.5deg)}
+.galeria button:hover,.galeria button:focus-visible{transform:rotate(0) scale(1.03);outline:none}
+.galeria img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px}
+.galeria span{position:absolute;bottom:7px;left:0;right:0;text-align:center;font-weight:800;font-size:.8rem;color:var(--tinta-suave)}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(30,20,10,.92);display:none;align-items:center;justify-content:center;padding:20px}
+.lightbox.aberto{display:flex}
+.lightbox img{max-height:84vh;max-width:100%;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lightbox p{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-weight:800;margin:0}
+.lb-btn{position:absolute;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.5);color:#fff;width:46px;height:46px;border-radius:50%;font-size:1.4rem;cursor:pointer;display:grid;place-items:center}
+.lb-fechar{top:14px;right:14px}.lb-ant{left:10px;top:50%;transform:translateY(-50%)}.lb-prox{right:10px;top:50%;transform:translateY(-50%)}
+
+/* Cerca divisória e rodapé */
+.cerca{height:46px;margin-top:40px;background:
+  linear-gradient(transparent 12px,var(--madeira) 12px 20px,transparent 20px 28px,var(--madeira) 28px 36px,transparent 36px),
+  repeating-linear-gradient(90deg,transparent 0 30px,var(--madeira-escura) 30px 40px,transparent 40px 70px);opacity:.85}
+footer{background:linear-gradient(var(--grama),var(--verde));color:#fff;text-align:center;padding:28px 16px 40px;font-weight:700}
+footer img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:4px solid #fff;margin:0 auto 8px}
+footer small{display:block;opacity:.9;font-weight:600;margin-top:6px}
+.toast{visibility:hidden;position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);background:var(--madeira-escura);color:#fff;padding:10px 18px;border-radius:12px;font-weight:800;z-index:60;transition:transform .3s;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.toast.on{visibility:visible;transform:translate(-50%,0)}
+@media(max-width:420px){.item{gap:8px;padding:9px 10px}.item .emoji{width:26px;font-size:1.3rem}.item .etq{max-width:92px;font-size:.72rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.nav,.lightbox,.acoes,.btn-share,.paisagem,.nuvem,.sol{display:none!important}.card,.info,.lemb{box-shadow:none}}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+<header class="hero" id="inicio">
+  <div class="sol" aria-hidden="true"></div>
+  <div class="nuvem n1" aria-hidden="true"></div>
+  <div class="nuvem n2" aria-hidden="true"></div>
+  <div class="nuvem n3" aria-hidden="true"></div>
+  <div class="hero-conteudo wrap">
+    <span class="selo">🤠 Página da organização</span>
+    <div class="foto-moldura">
+      <div class="aro"><img src="img/emanuel-rosto.jpg" alt="Rosto sorridente do Emanuel"></div>
+      <img class="adesivo" src="img/emanuel-vaqueiro-rosto.jpg" alt="Emanuel de vaqueirinho, com boné azul">
+      <div class="faixa-idade" id="faixaIdade">Emanuel</div>
+    </div>
+    <h1>Fazendinha<span>do Emanuel</span></h1>
+    <p class="sub">Tudo o que a equipe precisa saber para a festa: cardápio, doces, lembrancinhas, decoração e quem cuida de cada coisa.</p>
+  </div>
+  <div class="paisagem" aria-hidden="true">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M0 70 Q200 20 420 60 T860 50 T1200 55 V120 H0Z" fill="#a8d468"/>
+      <path d="M0 90 Q250 55 520 85 T1000 78 T1200 82 V120 H0Z" fill="#8cc152"/>
+      <!-- celeiro -->
+      <g transform="translate(940 22)">
+        <rect x="0" y="22" width="70" height="46" fill="#c8412f"/>
+        <polygon points="-6,24 35,0 76,24" fill="#9c2f20"/>
+        <rect x="24" y="38" width="22" height="30" fill="#fff8ea"/>
+        <path d="M24 38 L46 68 M46 38 L24 68" stroke="#c8412f" stroke-width="3"/>
+      </g>
+      <!-- cerca -->
+      <g fill="#9a6538">
+        <rect x="0" y="92" width="1200" height="5"/><rect x="0" y="104" width="1200" height="5"/>
+        <g id="postes"></g>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<!-- =========================================================
+     NAVEGAÇÃO
+     ========================================================= -->
+<nav class="nav" aria-label="Seções da página">
+  <div class="wrap nav-in">
+    <img class="nav-avatar" src="img/emanuel-rosto.jpg" alt="">
+    <div class="nav-links" id="navLinks">
+      <a href="#festa">Festa</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#bolo">Bolo e doces</a>
+      <a href="#lembrancinhas">Lembrancinhas</a>
+      <a href="#decoracao">Decoração</a>
+      <a href="#equipe">Quem faz o quê</a>
+      <a href="#cronograma">Cronograma</a>
+      <a href="#orcamento">Orçamento</a>
+      <a href="#pendencias">Pendências</a>
+      <a href="#galeria">Fotos</a>
+    </div>
+    <button class="btn-share" id="btnShare" type="button" aria-label="Compartilhar página">🔗 <span class="sr">Compartilhar</span></button>
+  </div>
+</nav>
+
+<main>
+
+<!-- 00 · A FESTA -->
+<section class="secao" id="festa">
+  <div class="wrap">
+    <div class="cab"><div class="num">🐮</div><div><h2>A festa</h2><p>Tema confirmado: Fazendinha</p></div></div>
+    <div class="infos" id="infos"></div>
+    <div id="contagemBox"></div>
+    <div class="acoes" id="acoesFesta"></div>
+    <div class="progresso card" style="margin-top:18px">
+      <div class="leg"><span>✅ Progresso geral da organização</span><span id="progTxt">0%</span></div>
+      <div class="barra"><i id="progBar"></i></div>
+      <p style="margin:10px 0 0;font-size:.85rem;color:var(--tinta-suave);font-weight:600">As marcações dos checklists e os valores do orçamento ficam salvos <strong>neste aparelho</strong>. Cada organizador vê o próprio progresso.</p>
+    </div>
+    <p class="nota info" style="margin-top:14px"><strong>Convidados:</strong> a confirmar. As 100 porções de caldo são uma referência de planejamento, não o número confirmado de convidados.</p>
+  </div>
+</section>
+
+<!-- 01 · CARDÁPIO -->
+<section class="secao" id="cardapio">
+  <div class="wrap">
+    <div class="cab"><div class="num">01</div><div><h2>Cardápio</h2><p>O que vai ser servido e quem prepara</p></div></div>
+    <div class="grade g2">
+      <div class="card">
+        <h3>🍽️ Itens do cardápio</h3>
+        <ul class="lista-itens" id="listaCardapio"></ul>
+      </div>
+      <div class="grade">
+        <div class="card">
+          <h3>🌭 Cachorro-quente <span class="mini-prog" data-prog="cq"></span></h3>
+          <p style="margin:-4px 0 8px;color:var(--tinta-suave);font-weight:700">150 unidades</p>
+          <ul class="check" data-grupo="cq"></ul>
+        </div>
+        <div class="card">
+          <h3>🍕 Mini pizza <span class="mini-prog" data-prog="mp"></span></h3>
+          <p style="margin:-4px 0 8px;color:var(--tinta-suave);font-weight:700">100 unidades</p>
+          <ul class="check" data-grupo="mp"></ul>
+        </div>
+        <p class="nota"><strong>A confirmar:</strong> peso do pacote de trigo, tamanho dos molhos e das calabresas, ingredientes complementares e rendimento das receitas. Os ingredientes do caldo ainda não foram informados.</p>
+      </div>
+    </div>
+    <div class="grade g2" style="margin-top:16px">
+      <div class="nota info"><strong>Total previsto:</strong> 350 porções salgadas (150 cachorros-quentes + 100 porções de caldo + 100 mini pizzas), além de pipoca, bolo, cupcakes e brigadeiros.</div>
+      <div class="nota info"><strong>Refrigerante:</strong> 20 unidades. Dá 40 litros só se forem garrafas de 2 L.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · BOLO E DOCES -->
+<section class="secao" id="bolo">
+  <div class="wrap">
+    <div class="cab"><div class="num">02</div><div><h2>Bolo e doces</h2><p>Referência enviada pela família</p></div></div>
+    <div class="bolo">
+      <figure>
+        <img src="img/modelo-bolo.jpg" alt="Modelo de bolo de fazendinha com dois andares" data-lb="7">
+        <figcaption>Modelo de referência (o nome será Emanuel)</figcaption>
+      </figure>
+      <div class="grade">
+        <div class="card">
+          <h3>🎂 Como é o bolo</h3>
+          <p style="margin:0">Dois andares: base com <strong>manchas de vaquinha</strong> e andar <strong>azul-claro</strong>, com moinho, celeiro, animais, trator e cerca. Trocar o nome do modelo para <strong>Emanuel</strong>.</p>
+          <p class="nota" style="margin:12px 0 0">O número <strong>1</strong> aparece no modelo. Confirmar a idade que vai no topo do bolo.</p>
+        </div>
+        <div class="card">
+          <h3>🍬 Doces e responsáveis</h3>
+          <ul class="lista-itens">
+            <li class="item"><span class="emoji">🎂</span><span class="nome">Bolo</span><span class="qtd">4 kg</span><span class="etq magda">Magda</span></li>
+            <li class="item"><span class="emoji">🧁</span><span class="nome">Cupcakes</span><span class="qtd">11</span><span class="etq magda">Magda</span></li>
+            <li class="item"><span class="emoji">🍫</span><span class="nome">Brigadeiro de chocolate</span><span class="qtd">2 kg</span><span class="etq magda">Magda</span></li>
+            <li class="item"><span class="emoji">🥥</span><span class="nome">Brigadeiro de coco</span><span class="qtd">2 kg</span><span class="etq magda">Magda</span></li>
+            <li class="item"><span class="emoji">🎀</span><span class="nome">Embalagens dos brigadeiros</span><span class="qtd">—</span><span class="etq mm">Magalí e Marinara</span></li>
+          </ul>
+        </div>
+        <div class="card calc">
+          <h3>🧮 Calculadora de brigadeiros</h3>
+          <label for="peso" style="font-weight:800">Peso de cada brigadeiro: <span id="pesoTxt" style="color:var(--vermelho)">15 g</span></label>
+          <input type="range" id="peso" min="8" max="25" step="1" value="15">
+          <div class="res">
+            <div><b id="rTotal">266</b><small>brigadeiros no total (4 kg)</small></div>
+            <div><b id="rSabor">133</b><small>de cada sabor</small></div>
+            <div><b id="rForm">300</b><small>forminhas sugeridas</small></div>
+          </div>
+          <p style="margin:0;font-size:.82rem;color:var(--tinta-suave);font-weight:600">Rendimento teórico, sujeito a perdas. Referência do planejamento: 10 g → 400 · 15 g → 266 · 20 g → 200.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · LEMBRANCINHAS -->
+<section class="secao" id="lembrancinhas">
+  <div class="wrap">
+    <div class="cab"><div class="num">03</div><div><h2>Lembrancinhas</h2><p>Responsáveis por todos os itens: <span class="etq mm">Magalí e Marinara</span></p></div></div>
+    <div class="lembs" id="lembs"></div>
+    <div class="total-faixa"><span>Total de lembrancinhas <small style="opacity:.85">(unidades, não convidados)</small></span><b>230</b></div>
+    <div class="grade g2" style="margin-top:16px">
+      <div class="card">
+        <h3>📦 Preparação e distribuição <span class="mini-prog" data-prog="lb"></span></h3>
+        <ul class="check" data-grupo="lb"></ul>
+      </div>
+      <div class="grade">
+        <p class="nota"><strong>Distribuição a definir:</strong> são 10 bolas e 20 pintinhos. Ainda não está confirmado se cada criança recebe os dois.</p>
+        <p class="nota alerta"><strong>Pintinhos:</strong> confirmar se são brinquedos ou animais vivos. Se forem vivos, rever a entrega pensando no bem-estar dos animais e na supervisão.</p>
+        <p class="nota alerta"><strong>Segurança:</strong> conferir a indicação de idade dos brinquedos e evitar oferecer pipoca às crianças pequenas, pelo risco de engasgo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · DECORAÇÃO -->
+<section class="secao" id="decoracao">
+  <div class="wrap">
+    <div class="cab"><div class="num">04</div><div><h2>Decoração</h2><p>Ornamentação e proposta visual</p></div></div>
+    <div class="grade g2">
+      <div class="card">
+        <h3>🪵 Itens de ornamentação</h3>
+        <ul class="lista-itens" id="listaDecor"></ul>
+      </div>
+      <div class="grade">
+        <div class="card">
+          <h3>🎨 Proposta visual <small style="font-family:var(--sans);font-size:.75rem;color:var(--tinta-suave)">(sugestão)</small></h3>
+          <div class="paleta">
+            <div class="cor"><i style="background:#9a6538"></i>Madeira</div>
+            <div class="cor"><i style="background:#f3d27a"></i>Palha</div>
+            <div class="cor"><i style="background:#5a9a3e"></i>Verde</div>
+            <div class="cor"><i style="background:#c8412f"></i>Vermelho</div>
+            <div class="cor"><i style="background:#fff8ea"></i>Creme</div>
+            <div class="cor"><i style="background:#bfe3f2"></i>Azul-claro</div>
+          </div>
+          <p style="margin:12px 0 0">Em harmonia com o bolo. Usar a foto do Emanuel de vaqueirinho como referência para o painel ou porta-retrato. Elementos complementares: cercas, celeiro, animais e tecidos xadrez.</p>
+        </div>
+        <div class="card">
+          <h3>🔨 Montagem <span class="mini-prog" data-prog="dc"></span></h3>
+          <ul class="check" data-grupo="dc"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · EQUIPE -->
+<section class="secao" id="equipe">
+  <div class="wrap">
+    <div class="cab"><div class="num">05</div><div><h2>Quem faz o quê</h2><p>Toque em um nome para ver só as tarefas dele</p></div></div>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por responsável"></div>
+    <div class="grade g3" id="pessoas"></div>
+  </div>
+</section>
+
+<!-- 06 · CRONOGRAMA -->
+<section class="secao" id="cronograma">
+  <div class="wrap">
+    <div class="cab"><div class="num">06</div><div><h2>Cronograma</h2><p>Sugestão de etapas até o dia da festa</p></div></div>
+    <ol class="linha-tempo" id="linhaTempo"></ol>
+  </div>
+</section>
+
+<!-- 07 · ORÇAMENTO -->
+<section class="secao" id="orcamento">
+  <div class="wrap">
+    <div class="cab"><div class="num">07</div><div><h2>Orçamento</h2><p>Preencha conforme as compras e encomendas</p></div></div>
+    <div class="card" style="overflow-x:auto">
+      <table class="orc">
+        <thead><tr><th>Categoria</th><th style="text-align:right">Previsto (R$)</th><th style="text-align:right">Real (R$)</th></tr></thead>
+        <tbody id="orcBody"></tbody>
+        <tfoot><tr><td>Total</td><td id="totPrev">R$ 0,00</td><td id="totReal">R$ 0,00</td></tr>
+        <tr><td colspan="3" style="font-family:var(--sans);font-size:.95rem" id="difTxt"></td></tr></tfoot>
+      </table>
+      <p style="margin:6px 0 0;font-size:.85rem;color:var(--tinta-suave);font-weight:600">Não duplique itens que já entram em outro custo. Os valores ficam salvos só neste aparelho.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 08 · PENDÊNCIAS -->
+<section class="secao" id="pendencias">
+  <div class="wrap">
+    <div class="cab"><div class="num">08</div><div><h2>Pendências</h2><p>Estrutura e conferência final</p></div></div>
+    <div class="grade g2">
+      <div class="card"><h3>🧺 Estrutura <span class="mini-prog" data-prog="es"></span></h3><ul class="check" data-grupo="es"></ul></div>
+      <div class="card"><h3>📋 Conferência final <span class="mini-prog" data-prog="cf"></span></h3><ul class="check" data-grupo="cf"></ul></div>
+    </div>
+    <div class="acoes"><button class="btn sec" type="button" id="btnLimpar">↺ Desmarcar tudo neste aparelho</button></div>
+  </div>
+</section>
+
+<!-- 09 · GALERIA -->
+<section class="secao" id="galeria">
+  <div class="wrap">
+    <div class="cab"><div class="num">📸</div><div><h2>Galeria do Emanuel</h2><p>Fotos enviadas pela família</p></div></div>
+    <div class="galeria" id="galeriaGrid"></div>
+  </div>
+</section>
+
+</main>
+
+<div class="cerca" aria-hidden="true"></div>
+<footer>
+  <img src="img/emanuel-fazenda-rosto.jpg" alt="">
+  Feito com carinho para a festa do Emanuel 🐄🌾
+  <small>As propostas de cronograma, segurança, estrutura e visual são sugestões. Campos não definidos continuam em aberto.</small>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="lb-btn lb-fechar" type="button" aria-label="Fechar">✕</button>
+  <button class="lb-btn lb-ant" type="button" aria-label="Foto anterior">‹</button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb-btn lb-prox" type="button" aria-label="Próxima foto">›</button>
+  <p id="lbTxt"></p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   ✏️  CONFIGURAÇÃO DA FESTA — edite aqui quando tiver as informações
+   ---------------------------------------------------------
+   data:    formato "AAAA-MM-DD"  (ex.: "2027-02-20")
+   horario: formato "HH:MM"       (ex.: "16:00")
+   local:   nome/endereço do lugar
+   mapa:    link do Google Maps (opcional)
+   idade:   texto da faixa sobre a foto (ex.: "1 aninho")
+   ========================================================= */
+const FESTA = {
+  data: "",
+  horario: "",
+  local: "",
+  mapa: "",
+  idade: ""
+};
+
+/* ---------------- Dados do planejamento ---------------- */
+const CARDAPIO = [
+  {e:"🎂", n:"Bolo", q:"4 kg", r:"magda"},
+  {e:"🌭", n:"Cachorro-quente", q:"150", u:"unidades", r:"magda"},
+  {e:"🍲", n:"Caldo", q:"100", u:"porções", r:"magda"},
+  {e:"🍕", n:"Mini pizza", q:"100", u:"unidades", r:"mm"},
+  {e:"🍿", n:"Pipoca", q:"4", u:"pacotes", r:"magda"},
+  {e:"🥤", n:"Refrigerante", q:"20", u:"unidades", r:"magda"},
+  {e:"🧁", n:"Cupcake", q:"11", u:"unidades", r:"magda"},
+  {e:"🍫", n:"Brigadeiro de chocolate", q:"2 kg", r:"magda"},
+  {e:"🥥", n:"Brigadeiro de coco", q:"2 kg", r:"magda"}
+];
+const LEMBRANCINHAS = [
+  {e:"🍉", n:"Bola de melancia", p:"Crianças até 5 anos", q:10},
+  {e:"🍯", n:"Pote de doce de leite", p:"Adultos", q:50},
+  {e:"🍿", n:"Pote de pipoca colorida", p:"Crianças e demais convidados", q:50},
+  {e:"🐷", n:"Cofre", p:"Crianças e adolescentes", q:50},
+  {e:"🐥", n:"Pintinho", p:"Crianças até 5 anos", q:20},
+  {e:"🛍️", n:"Sacolinha", p:"Crianças e adolescentes", q:50}
+];
+const DECOR = [
+  {e:"🌾", n:"Bolas de capim", q:"3", r:"def"},
+  {e:"🐴", n:"Sela de cavalo", q:"1", r:"def"},
+  {e:"☸️", n:"Roda de madeira para ornamentação", q:"1", r:"def"},
+  {e:"🪵", n:"Rodas de madeira para mesa", q:"3", r:"def"},
+  {e:"🥫", n:"Latas para centros de mesa", q:"A definir", r:"magda"}
+];
+const CHECKLISTS = {
+  cq:["150 pães pequenos","2 kg de carne moída","3 kg de salsicha","3 pacotes de molho de tomate"],
+  mp:["1 pacote de farinha de trigo","1 litro de creme de leite","3 calabresas"],
+  lb:["Conferir as quantidades recebidas de cada item","Definir o conteúdo das sacolinhas e a personalização dos cofres","Preparar e fechar os potes de doce de leite e de pipoca colorida","Separar bolas e pintinhos conforme a idade dos convidados","Organizar etiquetas, embalagens e a mesa de entrega","Confirmar quantas crianças até 5 anos, crianças maiores, adolescentes e adultos estarão presentes"],
+  dc:["Definir a montagem do painel, da mesa principal e dos centros de mesa","Conferir a estabilidade das rodas e da sela; manter o capim longe de chamas","Definir a quantidade de mesas, latas e materiais de acabamento"],
+  es:["Data, horário, local e lista de convidados","Mesas, cadeiras, toalhas, copos, pratos, colheres e guardanapos","Recipientes para o caldo, pegadores, bandejas e saquinhos de pipoca","Água, gelo, velas, armazenamento refrigerado e transporte","Responsáveis pela montagem, serviço e limpeza"],
+  cf:["Cardápio e quantidades confirmados","Todos os ingredientes e embalagens conferidos","230 lembrancinhas conferidas e separadas","Decoração e referência do bolo alinhadas","Responsáveis e horários de entrega definidos","Orçamento atualizado"]
+};
+const PESSOAS = {
+  magda:{nome:"Magda", cor:"#c8412f", tarefas:["Bolo de 4 kg","150 cachorros-quentes","100 porções de caldo","4 pacotes de pipoca","20 refrigerantes","11 cupcakes","2 kg de brigadeiro de chocolate","2 kg de brigadeiro de coco","Latas dos centros de mesa"]},
+  mm:{nome:"Magalí e Marinara", cor:"#3f87a6", tarefas:["100 mini pizzas","Embalagens dos brigadeiros","Todas as 230 lembrancinhas"]},
+  def:{nome:"A definir", cor:"#9a8670", tarefas:["Montagem da ornamentação (capim, sela, rodas)","Serviço dos alimentos","Recepção","Limpeza","Desmontagem"]}
+};
+const CRONOGRAMA = [
+  ["7 a 15 dias antes","Confirmar convidados, local, orçamento, encomendas e decoração."],
+  ["2 a 3 dias antes","Conferir lembrancinhas, embalagens, materiais e ingredientes não perecíveis."],
+  ["Véspera","Organizar decoração, utensílios e bebidas; preparar só os alimentos que possam ser conservados com segurança."],
+  ["Dia da festa","Montar as mesas, finalizar os alimentos, gelar as bebidas, conferir as lembrancinhas e organizar o serviço."],
+  ["Depois da festa","Recolher os materiais, limpar o espaço e conferir as despesas."]
+];
+const ORCAMENTO = ["Bolo e cupcakes","Cachorro-quente","Caldo","Mini pizzas","Pipoca e refrigerantes","Brigadeiros e embalagens","Lembrancinhas","Ornamentação e centros de mesa","Descartáveis e estrutura","Outros"];
+const FOTOS = [
+  ["img/vaqueirinho-7-meses.jpg","Emanuel · 7 meses"],
+  ["img/fazenda-7-meses.jpg","Emanuel · 7 meses"],
+  ["img/dino-5-meses-a.jpg","Emanuel · 5 meses"],
+  ["img/dino-5-meses-b.jpg","Emanuel · 5 meses"],
+  ["img/dino-5-meses-c.jpg","Emanuel · 5 meses"],
+  ["img/dino-5-meses-d.jpg","Emanuel · 5 meses"],
+  ["img/dino-5-meses-e.jpg","Emanuel · 5 meses"],
+  ["img/modelo-bolo.jpg","Modelo de bolo enviado"]
+];
+
+/* ---------------- Utilidades ---------------- */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem("fazEmanuel:"+k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("fazEmanuel:"+k, JSON.stringify(v)); }catch(e){} }
+};
+const etq = r => `<span class="etq ${r}">${PESSOAS[r].nome}</span>`;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2200); }
+const brl = n => n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+
+/* Postes da cerca no hero */
+(function(){ let s=""; for(let x=10;x<1200;x+=46) s+=`<rect x="${x}" y="84" width="8" height="36" rx="2"/>`; $("#postes").innerHTML=s; })();
+
+/* ---------------- Infos da festa ---------------- */
+function montarFesta(){
+  if(FESTA.idade) $("#faixaIdade").textContent = FESTA.idade;
+  let dataTxt = "";
+  if(FESTA.data){
+    const [a,m,d] = FESTA.data.split("-").map(Number);
+    dataTxt = new Date(a,m-1,d).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+  }
+  const val = (v, pend) => v ? `<div class="val">${v}</div>` : `<div class="val pend">${pend}</div>`;
+  const localHTML = FESTA.local ? (FESTA.mapa ? `<a href="${FESTA.mapa}" target="_blank" rel="noopener">${FESTA.local}</a>` : FESTA.local) : "";
+  $("#infos").innerHTML = `
+    <div class="info"><div class="ico">📅</div><div class="rot">Data</div>${val(dataTxt,"A definir")}</div>
+    <div class="info"><div class="ico">⏰</div><div class="rot">Horário</div>${val(FESTA.horario,"A definir")}</div>
+    <div class="info"><div class="ico">📍</div><div class="rot">Local</div>${val(localHTML,"A definir")}</div>
+    <div class="info"><div class="ico">🐄</div><div class="rot">Tema</div><div class="val">Fazendinha</div></div>`;
+
+  const acoes = [];
+  if(FESTA.mapa) acoes.push(`<a class="btn" href="${FESTA.mapa}" target="_blank" rel="noopener">🗺️ Como chegar</a>`);
+  if(FESTA.data) acoes.push(`<button class="btn sec" type="button" id="btnAgenda">📆 Salvar na agenda</button>`);
+  $("#acoesFesta").innerHTML = acoes.join("");
+  if(FESTA.data) $("#btnAgenda").onclick = baixarICS;
+
+  if(FESTA.data){
+    const alvo = new Date(`${FESTA.data}T${FESTA.horario||"00:00"}:00`);
+    const tick = () => {
+      let ms = alvo - new Date();
+      if(ms <= 0){ $("#contagemBox").innerHTML = `<p class="nota" style="text-align:center;margin-top:14px"><strong>É hoje! 🎉</strong> Bora pra Fazendinha!</p>`; return; }
+      const d=Math.floor(ms/864e5), h=Math.floor(ms/36e5)%24, mi=Math.floor(ms/6e4)%60;
+      $("#contagemBox").innerHTML = `<div class="contagem" aria-label="Contagem regressiva"><div><b>${d}</b><small>dias</small></div><div><b>${h}</b><small>horas</small></div><div><b>${mi}</b><small>min</small></div></div>`;
+    };
+    tick(); setInterval(tick, 30000);
+  }
+}
+function baixarICS(){
+  const d = FESTA.data.replace(/-/g,"");
+  const h = (FESTA.horario||"15:00").replace(":","")+"00";
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Fazendinha do Emanuel//PT","BEGIN:VEVENT",
+    "UID:fazendinha-emanuel-"+d+"@festa","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z",
+    "DTSTART:"+d+"T"+h,"SUMMARY:Fazendinha do Emanuel","LOCATION:"+(FESTA.local||""),"DESCRIPTION:Festa de aniversário do Emanuel","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+  a.download = "fazendinha-do-emanuel.ics"; a.click();
+}
+
+/* ---------------- Listas ---------------- */
+function montarListas(){
+  $("#listaCardapio").innerHTML = CARDAPIO.map(i =>
+    `<li class="item"><span class="emoji">${i.e}</span><span class="nome">${i.n}</span><span class="qtd">${i.q}${i.u?`<small>${i.u}</small>`:""}</span>${etq(i.r)}</li>`).join("");
+  $("#listaDecor").innerHTML = DECOR.map(i =>
+    `<li class="item"><span class="emoji">${i.e}</span><span class="nome">${i.n}</span><span class="qtd">${i.q}</span>${etq(i.r)}</li>`).join("");
+  $("#lembs").innerHTML = LEMBRANCINHAS.map(i =>
+    `<div class="lemb"><div class="e">${i.e}</div><b>${i.q}</b><div class="n">${i.n}</div><div class="p">${i.p}</div></div>`).join("");
+  $("#linhaTempo").innerHTML = CRONOGRAMA.map(([t,d]) => `<li><div class="card"><b>${t}</b><div>${d}</div></div></li>`).join("");
+  $("#galeriaGrid").innerHTML = FOTOS.map(([src,txt],i) =>
+    `<button type="button" data-lb="${i}" aria-label="Ampliar foto: ${txt}"><img src="${src}" alt="${txt}" loading="lazy"><span>${txt}</span></button>`).join("");
+}
+
+/* ---------------- Checklists com progresso ---------------- */
+const marcados = store.get("checks", {});
+function montarChecks(){
+  $$("ul.check").forEach(ul => {
+    const g = ul.dataset.grupo;
+    ul.innerHTML = CHECKLISTS[g].map((t,i) => {
+      const id = `${g}-${i}`;
+      return `<li><label><input type="checkbox" data-id="${id}" ${marcados[id]?"checked":""}><span>${t}</span></label></li>`;
+    }).join("");
+  });
+  document.addEventListener("change", e => {
+    if(!e.target.matches("ul.check input")) return;
+    marcados[e.target.dataset.id] = e.target.checked;
+    store.set("checks", marcados); atualizarProgresso();
+  });
+  $("#btnLimpar").onclick = () => {
+    if(!confirmarLimpeza()) return;
+    for(const k in marcados) delete marcados[k];
+    store.set("checks", marcados);
+    $$("ul.check input").forEach(i => i.checked=false);
+    atualizarProgresso(); toast("Checklists desmarcados");
+  };
+}
+let limparArmado = false;
+function confirmarLimpeza(){
+  // confirmação em dois toques, sem janela do navegador
+  if(limparArmado){ limparArmado=false; $("#btnLimpar").textContent="↺ Desmarcar tudo neste aparelho"; return true; }
+  limparArmado = true; $("#btnLimpar").textContent = "Toque de novo para confirmar";
+  setTimeout(()=>{ limparArmado=false; $("#btnLimpar").textContent="↺ Desmarcar tudo neste aparelho"; }, 4000);
+  return false;
+}
+function atualizarProgresso(){
+  let tot=0, ok=0;
+  for(const g in CHECKLISTS){
+    const n = CHECKLISTS[g].length; const f = CHECKLISTS[g].filter((_,i)=>marcados[`${g}-${i}`]).length;
+    tot+=n; ok+=f;
+    $$(`[data-prog="${g}"]`).forEach(el => el.textContent = `${f}/${n}`);
+  }
+  const p = Math.round(ok/tot*100);
+  $("#progBar").style.width = p+"%"; $("#progTxt").textContent = `${p}% · ${ok} de ${tot} itens`;
+}
+
+/* ---------------- Calculadora de brigadeiros ---------------- */
+function montarCalc(){
+  const r = $("#peso");
+  const calc = () => {
+    const g = +r.value;
+    const porSabor = Math.floor(2000/g), total = porSabor*2;
+    $("#pesoTxt").textContent = g+" g";
+    $("#rTotal").textContent = total; $("#rSabor").textContent = porSabor;
+    $("#rForm").textContent = Math.ceil(total*1.1/50)*50;
+  };
+  r.addEventListener("input", calc); calc();
+}
+
+/* ---------------- Equipe ---------------- */
+function montarEquipe(){
+  let filtro = "todos";
+  const render = () => {
+    $("#filtros").innerHTML = [["todos","Todos"],...Object.entries(PESSOAS).map(([k,p])=>[k,p.nome])]
+      .map(([k,n]) => `<button class="filtro" type="button" data-f="${k}" aria-pressed="${filtro===k}">${n}</button>`).join("");
+    $("#pessoas").innerHTML = Object.entries(PESSOAS).filter(([k])=>filtro==="todos"||filtro===k).map(([k,p]) =>
+      `<div class="card pessoa"><div class="av" style="background:${p.cor}">${k==="def"?"?":p.nome[0]}</div>
+        <div><h3 style="margin:0">${p.nome}</h3><span class="mini-prog" style="margin:4px 0 0;display:inline-block">${p.tarefas.length} tarefas</span>
+        <ul>${p.tarefas.map(t=>`<li>${t}</li>`).join("")}</ul></div></div>`).join("");
+  };
+  $("#filtros").addEventListener("click", e => { const b=e.target.closest("[data-f]"); if(b){ filtro=b.dataset.f; render(); } });
+  render();
+}
+
+/* ---------------- Orçamento ---------------- */
+function montarOrcamento(){
+  const dados = store.get("orc", {});
+  $("#orcBody").innerHTML = ORCAMENTO.map((c,i) =>
+    `<tr><td>${c}</td>
+      <td><input inputmode="decimal" placeholder="0,00" data-o="p${i}" value="${dados["p"+i]||""}" aria-label="${c}: previsto"></td>
+      <td><input inputmode="decimal" placeholder="0,00" data-o="r${i}" value="${dados["r"+i]||""}" aria-label="${c}: real"></td></tr>`).join("");
+  const num = v => { if(!v) return 0; v = String(v).replace(/[^\d,.-]/g,""); if(v.includes(",")) v=v.replace(/\./g,"").replace(",","."); return parseFloat(v)||0; };
+  const soma = () => {
+    let p=0, r=0;
+    $$("#orcBody input").forEach(i => { const v=num(i.value); i.dataset.o[0]==="p" ? p+=v : r+=v; });
+    $("#totPrev").textContent = brl(p); $("#totReal").textContent = brl(r);
+    const d = p - r;
+    $("#difTxt").innerHTML = (p||r) ? `<span class="dif ${d>=0?"pos":"neg"}">${d>=0?"Sobra de "+brl(d)+" em relação ao previsto":"Passou "+brl(-d)+" do previsto"}</span>` : "";
+  };
+  $("#orcBody").addEventListener("input", e => { dados[e.target.dataset.o] = e.target.value; store.set("orc", dados); soma(); });
+  soma();
+}
+
+/* ---------------- Lightbox ---------------- */
+function montarLightbox(){
+  const lb=$("#lightbox"), img=$("#lbImg"); let atual=0, x0=null;
+  const mostrar = i => { atual=(i+FOTOS.length)%FOTOS.length; img.src=FOTOS[atual][0]; img.alt=FOTOS[atual][1]; $("#lbTxt").textContent=`${FOTOS[atual][1]}  (${atual+1}/${FOTOS.length})`; };
+  const abrir = i => { mostrar(i); lb.classList.add("aberto"); document.body.style.overflow="hidden"; $(".lb-fechar").focus(); };
+  const fechar = () => { lb.classList.remove("aberto"); document.body.style.overflow=""; };
+  document.addEventListener("click", e => { const t=e.target.closest("[data-lb]"); if(t) abrir(+t.dataset.lb); });
+  $(".lb-fechar").onclick=fechar; $(".lb-ant").onclick=()=>mostrar(atual-1); $(".lb-prox").onclick=()=>mostrar(atual+1);
+  lb.addEventListener("click", e => { if(e.target===lb) fechar(); });
+  document.addEventListener("keydown", e => { if(!lb.classList.contains("aberto")) return;
+    if(e.key==="Escape") fechar(); if(e.key==="ArrowLeft") mostrar(atual-1); if(e.key==="ArrowRight") mostrar(atual+1); });
+  lb.addEventListener("touchstart", e => x0=e.touches[0].clientX, {passive:true});
+  lb.addEventListener("touchend", e => { if(x0===null) return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>50) mostrar(atual+(dx<0?1:-1)); x0=null; });
+}
+
+/* ---------------- Navegação ativa e compartilhar ---------------- */
+function montarNav(){
+  const links = $$("#navLinks a");
+  const obs = new IntersectionObserver(ents => {
+    ents.forEach(en => { if(en.isIntersecting){
+      links.forEach(a => a.classList.toggle("ativo", a.getAttribute("href")==="#"+en.target.id));
+      const at = $("#navLinks a.ativo"); if(at) at.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});
+    }});
+  }, {rootMargin:"-45% 0px -50% 0px"});
+  $$("section.secao").forEach(s => obs.observe(s));
+  $("#btnShare").onclick = async () => {
+    const dados = {title:"Fazendinha do Emanuel", text:"Página de organização da festa do Emanuel 🐄", url:location.href};
+    try{
+      if(navigator.share){ await navigator.share(dados); }
+      else { await navigator.clipboard.writeText(location.href); toast("Link copiado!"); }
+    }catch(e){}
+  };
+}
+
+montarFesta(); montarListas(); montarChecks(); atualizarProgresso(); montarCalc(); montarEquipe(); montarOrcamento(); montarLightbox(); montarNav();
+</script>
+</body>
+</html>
