@@ -146,7 +146,7 @@ footer{background:linear-gradient(var(--grama),var(--verde));color:#fff;text-ali
   </figure>
 
 
-  <div class="acoes"><button class="btn sec" type="button" id="btnAgenda">📆 Salvar na agenda</button></div>
+
 
   <!-- Confirmação -->
   <section class="placa" id="cardForm">
@@ -207,12 +207,6 @@ function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); 
   $("#bandeiras").innerHTML=s;
 })();
 
-$("#btnAgenda").onclick = () => {
-  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Fazendinha do Emanuel//PT","BEGIN:VEVENT","UID:fazendinha-emanuel-20261229@festa",
-    "DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z","DTSTART:20261229T183000","DTEND:20261229T223000",
-    "SUMMARY:Fazendinha do Emanuel (1 aninho)","LOCATION:Fazenda Santa Rita","END:VEVENT","END:VCALENDAR"].join("\r\n");
-  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})); a.download="fazendinha-do-emanuel.ics"; a.click();
-};
 
 /* Envio */
 function erro(msg){ const e=$("#erro"); e.textContent=msg; e.style.display=msg?"block":"none"; }
