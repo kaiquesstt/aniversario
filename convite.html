@@ -105,21 +105,8 @@ footer{background:linear-gradient(var(--grama),var(--verde));color:#fff;text-ali
     <img src="convite.jpg" alt="Convite: Emanuel, meu primeiro aninho na fazenda. 29 de dezembro, terça, 18:30. Local: Fazenda Santa Rita. Esperamos por você!">
   </figure>
 
-  <div class="contador" id="contador" hidden>
-    <span class="e">🎉</span>
-    <div><b id="ctPessoas">0</b> <span id="ctTxt">pessoas já confirmaram presença</span></div>
-  </div>
 
-  <section class="card" style="--c:var(--madeira);--c2:var(--madeira-escura)">
-    <h2>📅 Quando e onde</h2>
-    <div class="infos">
-      <div class="info"><small>Data</small><b>Terça, 29/12</b></div>
-      <div class="info"><small>Horário</small><b>18:30</b></div>
-      <div class="info l"><small>Local</small><b>Fazenda Santa Rita</b></div>
-    </div>
-    <div class="contagem" id="contagem" aria-label="Contagem regressiva"></div>
-    <div class="acoes"><button class="btn sec" type="button" id="btnAgenda">📆 Salvar na agenda</button></div>
-  </section>
+  <div class="acoes"><button class="btn sec" type="button" id="btnAgenda">📆 Salvar na agenda</button></div>
 
   <!-- Formulário de confirmação -->
   <section class="card" id="cardForm" style="--c:var(--verde);--c2:var(--verde-escuro)">
@@ -179,34 +166,12 @@ function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); 
   $("#bandeiras").innerHTML=s;
 })();
 
-/* Contagem regressiva */
-const alvo = new Date(`${FESTA.data}T${FESTA.horario}:00`);
-function tick(){
-  const ms = alvo - new Date();
-  if(ms<=0){ $("#contagem").innerHTML='<p style="margin:0;font-weight:800">É hoje! 🎉</p>'; return; }
-  const d=Math.floor(ms/864e5), h=Math.floor(ms/36e5)%24, m=Math.floor(ms/6e4)%60;
-  $("#contagem").innerHTML=`<div><b>${d}</b><small>dias</small></div><div><b>${h}</b><small>horas</small></div><div><b>${m}</b><small>min</small></div>`;
-}
-tick(); setInterval(tick,30000);
-
 $("#btnAgenda").onclick = () => {
   const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Fazendinha do Emanuel//PT","BEGIN:VEVENT","UID:fazendinha-emanuel-20261229@festa",
     "DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z","DTSTART:20261229T183000","DTEND:20261229T223000",
     "SUMMARY:Fazendinha do Emanuel (1 aninho)","LOCATION:Fazenda Santa Rita","END:VEVENT","END:VCALENDAR"].join("\r\n");
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})); a.download="fazendinha-do-emanuel.ics"; a.click();
 };
-
-/* Contador de confirmados */
-function mostrarTotal(r){
-  if(!r || !r.ok || !r.pessoas){ $("#contador").hidden = true; return; }
-  $("#contador").hidden = false;
-  $("#ctPessoas").textContent = r.pessoas;
-  $("#ctTxt").textContent = r.pessoas===1 ? "pessoa já confirmou presença" : "pessoas já confirmaram presença";
-}
-async function carregarTotal(){
-  if(!URL_RSVP) return;
-  try{ const r = await (await fetch(URL_RSVP)).json(); mostrarTotal(r); }catch(e){}
-}
 
 /* Steppers */
 const qtd = {adultos:1, criancas5:0, maiores:0};
@@ -237,7 +202,7 @@ $("#form").addEventListener("submit", async e => {
     const r = await (await fetch(URL_RSVP,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(dados)})).json();
     if(!r.ok) throw new Error(r.erro||"");
     salvo.set({nome:dados.nome, adultos:dados.adultos, criancas5:dados.criancas5, maiores:dados.maiores});
-    mostrarTotal(r); telaOk(dados);
+    telaOk(dados);
     window.scrollTo({top:$("#cardOk").offsetTop-20,behavior:"smooth"});
   }catch(err){
     erro(err.message || "Não foi possível confirmar agora. Verifique a internet e tente de novo.");
@@ -253,7 +218,6 @@ $("#btnOutra").onclick = () => {
 if(!URL_RSVP){ $("#notaDesativado").hidden = false; }
 const ja = salvo.get();
 if(ja && URL_RSVP) telaOk(ja);
-carregarTotal();
 </script>
 </body>
 </html>
