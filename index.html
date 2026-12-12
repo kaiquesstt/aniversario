@@ -438,8 +438,8 @@ footer small{display:block;opacity:.9;font-weight:600;margin-top:6px}
           <ul class="lista-itens">
             <li class="item"><span class="emoji">🎂</span><span class="nome">Bolo</span><span class="qtd">4 kg</span><span class="etq magda">Magda</span></li>
             <li class="item"><span class="emoji">🧁</span><span class="nome">Cupcakes</span><span class="qtd">11</span><span class="etq magda">Magda</span></li>
-            <li class="item"><span class="emoji">🍫</span><span class="nome">Brigadeiro de chocolate</span><span class="qtd">2 kg</span><span class="etq magda">Magda</span></li>
-            <li class="item"><span class="emoji">🥥</span><span class="nome">Brigadeiro de coco</span><span class="qtd">2 kg</span><span class="etq magda">Magda</span></li>
+            <li class="item"><span class="emoji">🍫</span><span class="nome">Brigadeiro de chocolate</span><span class="qtd">2 kg</span><span class="etq mm">Magalí e Marinara</span></li>
+            <li class="item"><span class="emoji">🥥</span><span class="nome">Brigadeiro de coco</span><span class="qtd">2 kg</span><span class="etq mm">Magalí e Marinara</span></li>
             <li class="item"><span class="emoji">🎀</span><span class="nome">Embalagens dos brigadeiros</span><span class="qtd">—</span><span class="etq mm">Magalí e Marinara</span></li>
           </ul>
         </div>
@@ -581,8 +581,8 @@ const CARDAPIO = [
   {e:"🍿", n:"Pipoca", q:"4", u:"pacotes", r:"magda"},
   {e:"🥤", n:"Refrigerante", q:"20", u:"garrafas de 2 L", r:"magda"},
   {e:"🧁", n:"Cupcake", q:"11", u:"unidades", r:"magda"},
-  {e:"🍫", n:"Brigadeiro de chocolate", q:"2 kg", r:"magda"},
-  {e:"🥥", n:"Brigadeiro de coco", q:"2 kg", r:"magda"}
+  {e:"🍫", n:"Brigadeiro de chocolate", q:"2 kg", r:"mm"},
+  {e:"🥥", n:"Brigadeiro de coco", q:"2 kg", r:"mm"}
 ];
 const LEMBRANCINHAS = [
   {e:"🍉", n:"Bola de melancia", p:"Crianças até 5 anos", q:10},
@@ -597,19 +597,22 @@ const DECOR = [
   {e:"🐴", n:"Sela de cavalo", q:"1", r:"mn"},
   {e:"☸️", n:"Roda de madeira para ornamentação", q:"1", r:"mn"},
   {e:"🪵", n:"Rodas de madeira para mesa", q:"3", r:"mn"},
-  {e:"🥫", n:"Latas para centros de mesa", q:"—", r:"mn"}
+  {e:"🥫", n:"Latas para centros de mesa", q:"—", r:"mn"},
+  {e:"🧺", n:"Toalhas de mesa", q:"20", r:"mm"},
+  {e:"🏷️", n:"Adesivos personalizados", q:"—", r:"mm", d:"Lembrancinhas, pipoca e ornamentação"},
+  {e:"🎀", n:"Ornamentação e centros de mesa", q:"—", r:"mm", d:"Montagem na festa"}
 ];
 const CHECKLISTS = {
   cq:["150 pães pequenos","2 kg de carne moída","3 kg de salsicha","3 pacotes de molho de tomate"],
   mp:["1 pacote de farinha de trigo (1 kg)","1 litro de creme de leite","3 calabresas"],
-  lb:["Conferir as quantidades recebidas de cada item","Definir o conteúdo das sacolinhas e a personalização dos cofres","Preparar e fechar os potes de doce de leite e de pipoca colorida","Separar bolas e pintinhos (uma bola ou um pintinho para cada criança até 5 anos)","Montar as lembrancinhas em casa (etiquetas e embalagens)","Colocar as lembrancinhas nas mesas da festa","Saber quantas crianças até 5 anos, crianças maiores, adolescentes e adultos vão (confirmação com a mamãe)"],
+  lb:["Comprar o material das lembrancinhas","Conferir as quantidades recebidas de cada item","Definir o conteúdo das sacolinhas e a personalização dos cofres","Preparar e fechar os potes de doce de leite e de pipoca colorida","Separar bolas e pintinhos (uma bola ou um pintinho para cada criança até 5 anos)","Montar as lembrancinhas em casa (etiquetas e embalagens)","Fazer os adesivos personalizados (lembrancinhas, pipoca e ornamentação)","Construir os centros de mesa","Saber quantas crianças até 5 anos, crianças maiores, adolescentes e adultos vão (confirmação com a mamãe)"],
   dc:["Definir a montagem do painel, da mesa principal e dos centros de mesa","Conferir a estabilidade das rodas e da sela; manter o capim longe de chamas","Definir a quantidade de mesas, latas e materiais de acabamento"],
   es_unused:["Lista de convidados (confirmação com a mamãe)","Mesas, cadeiras, toalhas, copos, pratos, colheres e guardanapos","Recipientes para o caldo, pegadores, bandejas e saquinhos de pipoca","Água, gelo, velas, armazenamento refrigerado e transporte","Responsáveis pela montagem, serviço e limpeza"],
   cf:["Cardápio e quantidades confirmados","Todos os ingredientes e embalagens conferidos","230 lembrancinhas conferidas e separadas","Decoração e referência do bolo alinhadas","Responsáveis e horários de entrega definidos"]
 };
 const PESSOAS = {
-  magda:{nome:"Magda", cor:"#c8412f", tarefas:["Bolo de 4 kg","150 cachorros-quentes","100 porções de caldo","200 salgados","4 pacotes de pipoca","20 refrigerantes","11 cupcakes","2 kg de brigadeiro de chocolate","2 kg de brigadeiro de coco"]},
-  mm:{nome:"Magalí e Marinara", cor:"#3f87a6", tarefas:["100 mini pizzas","Embalagens dos brigadeiros","Todas as 230 lembrancinhas","Montar as lembrancinhas em casa","Colocar as lembrancinhas nas mesas da festa"]},
+  magda:{nome:"Magda", cor:"#c8412f", tarefas:["Bolo de 4 kg","150 cachorros-quentes","100 porções de caldo","200 salgados","4 pacotes de pipoca","20 refrigerantes","11 cupcakes"]},
+  mm:{nome:"Magalí e Marinara", cor:"#3f87a6", tarefas:["100 mini pizzas","Preparação dos brigadeiros (2 kg de chocolate e 2 kg de coco)","Embalagens dos brigadeiros","Compra do material das lembrancinhas","Todas as 230 lembrancinhas","Montar as lembrancinhas em casa","Todos os adesivos personalizados (lembrancinhas, pipoca e ornamentação)","Ornamentação da festa","Construção dos centros de mesa","20 toalhas de mesa"]},
   mn:{nome:"Magda e Nildo", cor:"#5a9a3e", tarefas:["3 bolas de capim","Sela de cavalo","Roda de madeira para ornamentação","3 rodas de madeira para mesa","Latas dos centros de mesa"]},
 };
 const CRONOGRAMA = [
@@ -678,7 +681,7 @@ function montarListas(){
   $("#listaCardapio").innerHTML = CARDAPIO.map(i =>
     `<li class="item"><span class="emoji">${i.e}</span><span class="nome">${i.n}</span><span class="qtd">${i.q}${i.u?`<small>${i.u}</small>`:""}</span>${etq(i.r)}</li>`).join("");
   $("#listaDecor").innerHTML = DECOR.map(i =>
-    `<li class="item"><span class="emoji">${i.e}</span><span class="nome">${i.n}</span><span class="qtd">${i.q}</span>${etq(i.r)}</li>`).join("");
+    `<li class="item"><span class="emoji">${i.e}</span><span class="nome">${i.n}${i.d?`<small>${i.d}</small>`:""}</span><span class="qtd">${i.q}</span>${etq(i.r)}</li>`).join("");
   $("#lembs").innerHTML = LEMBRANCINHAS.map(i =>
     `<div class="lemb"><div class="e">${i.e}</div><b>${i.q}</b><div class="n">${i.n}</div><div class="p">${i.p}</div></div>`).join("");
   $("#linhaTempo").innerHTML = CRONOGRAMA.map(([t,d]) => `<li><div class="card"><b>${t}</b><div>${d}</div></div></li>`).join("");
