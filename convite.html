@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Convite · Fazendinha do Emanuel</title>
+<meta name="description" content="Venha comemorar o 1 aninho do Emanuel! Terça, 29 de dezembro, 18:30, na Fazenda Santa Rita. Confirme sua presença.">
+<meta name="theme-color" content="#7bc4e2">
+<meta property="og:title" content="Fazendinha do Emanuel · 1 aninho">
+<meta property="og:description" content="Terça, 29 de dezembro, às 18:30, na Fazenda Santa Rita. Toque para confirmar sua presença!">
+<meta property="og:image" content="convite.jpg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ceu:#bfe3f2; --creme:#fff8ea; --papel:#fffdf7;
+  --palha:#f3d27a; --palha-escura:#d9ad45;
+  --madeira:#9a6538; --madeira-escura:#5e3b1e;
+  --vermelho:#c8412f; --vermelho-escuro:#9c2f20;
+  --verde:#5a9a3e; --verde-escuro:#3d6e28; --grama:#8cc152;
+  --tinta:#3a2716; --suave:#6f5a45; --linha:#ead9b9;
+  --sombra:0 6px 0 rgba(94,59,30,.12),0 14px 30px rgba(94,59,30,.12);
+  --titulo:"Lilita One","Nunito",system-ui,sans-serif;
+  --sans:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);color:var(--tinta);line-height:1.5;
+  background:linear-gradient(#8fd0ea 0,var(--ceu) 340px,#e9f6fb 520px,var(--creme) 760px);min-height:100vh}
+img{max-width:100%;display:block}
+button,input,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--titulo);font-weight:400;margin:0;line-height:1.1}
+.wrap{width:min(560px,100% - 28px);margin:0 auto}
+.bandeirinhas{display:block;width:100%;height:46px}
+.topo{text-align:center;padding:6px 0 0}
+.selo{display:inline-block;background:var(--papel);border:2px solid var(--madeira);color:var(--madeira-escura);font-weight:800;font-size:.85rem;padding:4px 14px;border-radius:999px;box-shadow:0 3px 0 var(--madeira)}
+.topo h1{font-size:clamp(2.2rem,10vw,3.4rem);color:#fff;-webkit-text-stroke:1.5px var(--madeira-escura);paint-order:stroke fill;text-shadow:0 3px 0 var(--madeira-escura);margin-top:10px}
+.topo h1 span{display:block;color:var(--palha);font-size:.62em}
+.convite{margin:18px auto 0;background:#fff;padding:10px 10px 8px;border-radius:16px;box-shadow:var(--sombra);transform:rotate(-1.5deg);border:2px solid var(--linha);max-width:420px}
+.convite img{border-radius:10px;width:100%}
+.convite p{margin:6px 0 0;text-align:center;font-weight:800;color:var(--suave);font-size:.85rem}
+.card{background:var(--papel);border:2px solid var(--linha);border-top:6px solid var(--c,var(--vermelho));border-radius:18px;padding:18px;box-shadow:var(--sombra);margin-top:18px}
+.card h2{font-size:1.5rem;color:var(--c2,var(--vermelho-escuro));margin-bottom:10px}
+.infos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.info{background:#fffaf0;border:1.5px solid var(--linha);border-radius:14px;padding:12px}
+.info.l{grid-column:1/-1}
+.info small{display:block;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--suave)}
+.info b{font-family:var(--titulo);font-weight:400;font-size:1.25rem;color:var(--madeira-escura)}
+.contagem{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.contagem div{border-radius:14px;padding:8px 12px;min-width:72px;text-align:center;color:#fff}
+.contagem div:nth-child(1){background:var(--vermelho);box-shadow:0 4px 0 var(--vermelho-escuro)}
+.contagem div:nth-child(2){background:var(--verde);box-shadow:0 4px 0 var(--verde-escuro)}
+.contagem div:nth-child(3){background:var(--madeira);box-shadow:0 4px 0 var(--madeira-escura)}
+.contagem b{display:block;font-family:var(--titulo);font-weight:400;font-size:1.7rem}
+.contagem small{font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--madeira-escura);background:var(--palha);color:var(--madeira-escura);font-weight:800;padding:10px 16px;border-radius:12px;cursor:pointer;box-shadow:0 3px 0 var(--madeira-escura);text-decoration:none}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--madeira-escura)}
+.btn.grande{width:100%;font-size:1.15rem;padding:14px;background:var(--verde);color:#fff;border-color:var(--verde-escuro);box-shadow:0 4px 0 var(--verde-escuro)}
+.btn.grande:disabled{opacity:.6;cursor:wait}
+.btn.sec{background:var(--papel)}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.contador{display:flex;align-items:center;gap:12px;background:var(--verde);color:#fff;border-radius:16px;padding:12px 16px;margin-top:18px;box-shadow:0 4px 0 var(--verde-escuro)}
+.contador b{font-family:var(--titulo);font-weight:400;font-size:2.2rem;line-height:1}
+.contador span{font-weight:800}
+.contador .e{font-size:2rem}
+label.campo{display:block;font-weight:800;margin:12px 0 6px}
+input[type=text],textarea{width:100%;border:2px solid var(--linha);border-radius:12px;padding:12px;background:#fff;font-size:1rem}
+input[type=text]:focus,textarea:focus{outline:none;border-color:#7bc4e2}
+textarea{resize:vertical;min-height:70px}
+.qtd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1.5px dashed var(--linha)}
+.qtd:last-of-type{border-bottom:0}
+.qtd .t{font-weight:800}
+.qtd .t small{display:block;font-weight:600;color:var(--suave);font-size:.82rem}
+.stepper{display:flex;align-items:center;gap:6px;flex:none}
+.stepper button{width:40px;height:40px;border-radius:12px;border:2px solid var(--madeira);background:var(--papel);font-size:1.3rem;font-weight:800;color:var(--madeira-escura);cursor:pointer}
+.stepper output{min-width:34px;text-align:center;font-family:var(--titulo);font-size:1.5rem;color:var(--vermelho)}
+.erro{background:#fde8e3;border:2px dashed #e6927f;color:#7a2a1c;border-radius:12px;padding:10px 12px;font-weight:700;margin-top:12px;display:none}
+.ok{text-align:center}
+.ok .e{font-size:3.4rem}
+.ok img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:6px solid var(--palha);margin:0 auto 8px;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.nota{font-size:.88rem;color:var(--suave);font-weight:600;margin:10px 0 0}
+.cerca{height:46px;margin-top:40px;background:
+  linear-gradient(transparent 12px,var(--madeira) 12px 20px,transparent 20px 28px,var(--madeira) 28px 36px,transparent 36px),
+  repeating-linear-gradient(90deg,transparent 0 30px,var(--madeira-escura) 30px 40px,transparent 40px 70px)}
+footer{background:linear-gradient(var(--grama),var(--verde));color:#fff;text-align:center;padding:22px 16px 34px;font-weight:800}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);visibility:hidden;background:var(--madeira-escura);color:#fff;padding:10px 18px;border-radius:12px;font-weight:800;z-index:60;transition:transform .3s}
+.toast.on{visibility:visible;transform:translate(-50%,0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg class="bandeirinhas" viewBox="0 0 600 46" preserveAspectRatio="xMidYMin slice" aria-hidden="true" id="bandeiras"></svg>
+
+<main class="wrap">
+  <header class="topo">
+    <span class="selo">🤠 Você está convidado!</span>
+    <h1>Fazendinha<span>do Emanuel</span></h1>
+  </header>
+
+  <figure class="convite" style="margin-left:auto;margin-right:auto">
+    <img src="convite.jpg" alt="Convite: Fazendinha do Emanuel. Venha comemorar comigo o meu 1 aninho. 29 de dezembro, terça, 18:30. Local: Fazenda Santa Rita.">
+  </figure>
+
+  <div class="contador" id="contador" hidden>
+    <span class="e">🎉</span>
+    <div><b id="ctPessoas">0</b> <span id="ctTxt">pessoas já confirmaram presença</span></div>
+  </div>
+
+  <section class="card" style="--c:var(--madeira);--c2:var(--madeira-escura)">
+    <h2>📅 Quando e onde</h2>
+    <div class="infos">
+      <div class="info"><small>Data</small><b>Terça, 29/12</b></div>
+      <div class="info"><small>Horário</small><b>18:30</b></div>
+      <div class="info l"><small>Local</small><b>Fazenda Santa Rita</b></div>
+    </div>
+    <div class="contagem" id="contagem" aria-label="Contagem regressiva"></div>
+    <div class="acoes"><button class="btn sec" type="button" id="btnAgenda">📆 Salvar na agenda</button></div>
+  </section>
+
+  <!-- Formulário de confirmação -->
+  <section class="card" id="cardForm" style="--c:var(--verde);--c2:var(--verde-escuro)">
+    <h2>✅ Confirme sua presença</h2>
+    <form id="form" novalidate>
+      <label class="campo" for="nome">Seu nome (ou da família)</label>
+      <input type="text" id="nome" name="nome" maxlength="80" autocomplete="name" placeholder="Ex.: Família Souza" required>
+
+      <p class="campo" style="margin-bottom:0">Quantas pessoas vão?</p>
+      <div class="qtd"><div class="t">Adultos</div>
+        <div class="stepper" data-campo="adultos"><button type="button" data-d="-1" aria-label="Menos adultos">−</button><output>1</output><button type="button" data-d="1" aria-label="Mais adultos">+</button></div></div>
+      <div class="qtd"><div class="t">Crianças<small>até 5 anos</small></div>
+        <div class="stepper" data-campo="criancas5"><button type="button" data-d="-1" aria-label="Menos crianças até 5 anos">−</button><output>0</output><button type="button" data-d="1" aria-label="Mais crianças até 5 anos">+</button></div></div>
+      <div class="qtd"><div class="t">Crianças maiores<small>e adolescentes</small></div>
+        <div class="stepper" data-campo="maiores"><button type="button" data-d="-1" aria-label="Menos crianças maiores e adolescentes">−</button><output>0</output><button type="button" data-d="1" aria-label="Mais crianças maiores e adolescentes">+</button></div></div>
+
+      <label class="campo" for="recado">Recado para o Emanuel <small style="font-weight:600;color:var(--suave)">(opcional)</small></label>
+      <textarea id="recado" maxlength="300" placeholder="Deixe uma mensagem carinhosa 💛"></textarea>
+
+      <div class="erro" id="erro" role="alert"></div>
+      <button class="btn grande" type="submit" id="btnEnviar" style="margin-top:16px">Confirmar presença</button>
+      <p class="nota" id="notaDesativado" hidden>A confirmação pelo site ainda não foi ativada. Por enquanto, confirme com a mamãe do Emanuel.</p>
+    </form>
+  </section>
+
+  <!-- Tela de sucesso -->
+  <section class="card ok" id="cardOk" hidden style="--c:var(--palha-escura);--c2:var(--verde-escuro)">
+    <img src="emanuel-rosto.jpg" alt="Emanuel sorrindo">
+    <h2 id="okTitulo">Obrigado!</h2>
+    <p id="okTexto" style="margin:0;font-weight:700"></p>
+    <div class="acoes">
+      <button class="btn sec" type="button" id="btnOutra">Confirmar outra pessoa</button>
+    </div>
+  </section>
+</main>
+
+<div class="cerca" aria-hidden="true"></div>
+<footer>Esperamos por você! 🐄🌾</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script>
+const FESTA = { data:"2026-12-29", horario:"18:30", local:"Fazenda Santa Rita" };
+const URL_RSVP = (typeof RSVP_URL === "string") ? RSVP_URL.trim() : "";
+const $ = s => document.querySelector(s);
+const salvo = {
+  get(){ try{ return JSON.parse(localStorage.getItem("fazEmanuel:confirmado")||"null"); }catch(e){ return null; } },
+  set(v){ try{ localStorage.setItem("fazEmanuel:confirmado", JSON.stringify(v)); }catch(e){} }
+};
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2400); }
+
+/* Bandeirinhas com as cores da paleta */
+(function(){
+  const cores=["#c8412f","#f3d27a","#5a9a3e","#bfe3f2","#9a6538","#fff8ea"];
+  let s='<path d="M0 6 Q300 14 600 6" stroke="#5e3b1e" stroke-width="2" fill="none"/>';
+  for(let i=0,x=0;x<600;i++,x+=40) s+=`<path d="M${x} 6 L${x+32} 6 L${x+16} 34Z" fill="${cores[i%6]}"/>`;
+  $("#bandeiras").innerHTML=s;
+})();
+
+/* Contagem regressiva */
+const alvo = new Date(`${FESTA.data}T${FESTA.horario}:00`);
+function tick(){
+  const ms = alvo - new Date();
+  if(ms<=0){ $("#contagem").innerHTML='<p style="margin:0;font-weight:800">É hoje! 🎉</p>'; return; }
+  const d=Math.floor(ms/864e5), h=Math.floor(ms/36e5)%24, m=Math.floor(ms/6e4)%60;
+  $("#contagem").innerHTML=`<div><b>${d}</b><small>dias</small></div><div><b>${h}</b><small>horas</small></div><div><b>${m}</b><small>min</small></div>`;
+}
+tick(); setInterval(tick,30000);
+
+$("#btnAgenda").onclick = () => {
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Fazendinha do Emanuel//PT","BEGIN:VEVENT","UID:fazendinha-emanuel-20261229@festa",
+    "DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z","DTSTART:20261229T183000","DTEND:20261229T223000",
+    "SUMMARY:Fazendinha do Emanuel (1 aninho)","LOCATION:Fazenda Santa Rita","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})); a.download="fazendinha-do-emanuel.ics"; a.click();
+};
+
+/* Contador de confirmados */
+function mostrarTotal(r){
+  if(!r || !r.ok || !r.pessoas){ $("#contador").hidden = true; return; }
+  $("#contador").hidden = false;
+  $("#ctPessoas").textContent = r.pessoas;
+  $("#ctTxt").textContent = r.pessoas===1 ? "pessoa já confirmou presença" : "pessoas já confirmaram presença";
+}
+async function carregarTotal(){
+  if(!URL_RSVP) return;
+  try{ const r = await (await fetch(URL_RSVP)).json(); mostrarTotal(r); }catch(e){}
+}
+
+/* Steppers */
+const qtd = {adultos:1, criancas5:0, maiores:0};
+document.querySelectorAll(".stepper").forEach(st => {
+  st.addEventListener("click", e => {
+    const b=e.target.closest("button"); if(!b) return;
+    const c=st.dataset.campo; qtd[c]=Math.max(0,Math.min(20,qtd[c]+Number(b.dataset.d)));
+    st.querySelector("output").textContent=qtd[c];
+  });
+});
+
+/* Envio */
+function erro(msg){ const e=$("#erro"); e.textContent=msg; e.style.display=msg?"block":"none"; }
+function telaOk(dados){
+  const tot = dados.adultos + dados.criancas5 + dados.maiores;
+  $("#okTitulo").textContent = `Obrigado, ${dados.nome.split(" ")[0]}!`;
+  $("#okTexto").textContent = `Presença confirmada para ${tot} ${tot===1?"pessoa":"pessoas"}. Esperamos vocês na Fazenda Santa Rita, terça, 29/12, às 18:30! 🐮`;
+  $("#cardForm").hidden = true; $("#cardOk").hidden = false;
+}
+$("#form").addEventListener("submit", async e => {
+  e.preventDefault(); erro("");
+  const dados = { nome: $("#nome").value.trim(), ...qtd, recado: $("#recado").value.trim() };
+  if(dados.nome.length < 2){ erro("Escreva o seu nome."); $("#nome").focus(); return; }
+  if(dados.adultos + dados.criancas5 + dados.maiores === 0){ erro("Informe quantas pessoas vão."); return; }
+  if(!URL_RSVP){ erro("A confirmação pelo site ainda não foi ativada. Confirme com a mamãe do Emanuel."); return; }
+  const btn=$("#btnEnviar"); btn.disabled=true; btn.textContent="Enviando…";
+  try{
+    const r = await (await fetch(URL_RSVP,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(dados)})).json();
+    if(!r.ok) throw new Error(r.erro||"");
+    salvo.set({nome:dados.nome, adultos:dados.adultos, criancas5:dados.criancas5, maiores:dados.maiores});
+    mostrarTotal(r); telaOk(dados);
+    window.scrollTo({top:$("#cardOk").offsetTop-20,behavior:"smooth"});
+  }catch(err){
+    erro(err.message || "Não foi possível confirmar agora. Verifique a internet e tente de novo.");
+  }finally{ btn.disabled=false; btn.textContent="Confirmar presença"; }
+});
+$("#btnOutra").onclick = () => {
+  $("#form").reset(); Object.assign(qtd,{adultos:1,criancas5:0,maiores:0});
+  document.querySelectorAll(".stepper output").forEach((o,i)=>o.textContent=[1,0,0][i]);
+  $("#cardOk").hidden = true; $("#cardForm").hidden = false; $("#nome").focus();
+};
+
+/* Início */
+if(!URL_RSVP){ $("#notaDesativado").hidden = false; }
+const ja = salvo.get();
+if(ja && URL_RSVP) telaOk(ja);
+carregarTotal();
+</script>
+</body>
+</html>

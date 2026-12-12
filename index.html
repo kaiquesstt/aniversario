@@ -81,6 +81,7 @@ a{color:var(--vermelho-escuro)}
 /* ---------------- Seções ---------------- */
 section.secao{padding:46px 0 10px;--sec:var(--vermelho);--sec-esc:var(--vermelho-escuro)}
 #festa{--sec:var(--madeira);--sec-esc:var(--madeira-escura)}
+#confirmacoes{--sec:var(--verde);--sec-esc:var(--verde-escuro)}
 #cardapio{--sec:var(--vermelho);--sec-esc:var(--vermelho-escuro)}
 #bolo{--sec:#6fb3d2;--sec-esc:#3f87a6}
 #lembrancinhas{--sec:var(--palha-escura);--sec-esc:#a87f22}
@@ -111,6 +112,20 @@ main{overflow-x:clip}
   radial-gradient(ellipse 34px 24px at 92% 12%,#2b2b2b 98%,transparent),
   radial-gradient(ellipse 20px 26px at 84% 30%,#2b2b2b 98%,transparent),
   radial-gradient(ellipse 26px 18px at 97% 40%,#2b2b2b 98%,transparent),var(--papel)}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin-top:16px}
+@media(min-width:720px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{background:var(--papel);border:2px solid var(--linha);border-radius:16px;padding:14px;text-align:center;box-shadow:var(--sombra)}
+.tile b{display:block;font-family:var(--titulo);font-weight:400;font-size:2.2rem;line-height:1;color:var(--verde-escuro)}
+.tile.destaque{background:var(--verde);border-color:var(--verde-escuro)}
+.tile.destaque b,.tile.destaque span{color:#fff}
+.tile span{font-weight:800;font-size:.85rem;color:var(--tinta-suave)}
+.convidados{list-style:none;margin:0;padding:0}
+.convidados li{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1.5px dashed var(--linha)}
+.convidados li:last-child{border-bottom:0}
+.convidados .n{font-weight:800}
+.convidados .q{font-size:.85rem;color:var(--tinta-suave);font-weight:700}
+.convidados .r{font-size:.9rem;font-style:italic;color:var(--madeira-escura);margin-top:2px}
+.convidados .tot{margin-left:auto;font-family:var(--titulo);color:var(--vermelho);font-size:1.3rem;flex:none}
 .nota{background:#fff4d1;border:2px dashed var(--palha-escura);border-radius:14px;padding:12px 14px;font-size:.95rem;color:#6b4a12}
 .nota.alerta{background:#fde8e3;border-color:#e6927f;color:#7a2a1c}
 .nota.info{background:#e6f4fa;border-color:#8fc9e0;color:#1f4f63}
@@ -319,6 +334,7 @@ footer small{display:block;opacity:.9;font-weight:600;margin-top:6px}
     <img class="nav-avatar" src="emanuel-rosto.jpg" alt="">
     <div class="nav-links" id="navLinks">
       <a href="#festa">Festa</a>
+      <a href="#confirmacoes">Confirmações</a>
       <a href="#cardapio">Cardápio</a>
       <a href="#bolo">Bolo e doces</a>
       <a href="#lembrancinhas">Lembrancinhas</a>
@@ -348,6 +364,23 @@ footer small{display:block;opacity:.9;font-weight:600;margin-top:6px}
         <p class="nota info" style="margin:0"><strong>Convidados:</strong> confirmação com a mamãe. As 100 porções de caldo são uma referência de planejamento, não o número de convidados.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- CONFIRMAÇÕES -->
+<section class="secao" id="confirmacoes">
+  <div class="wrap">
+    <div class="cab"><div class="num">🎟️</div><div><h2>Confirmações</h2><p>Quem já confirmou pelo convite virtual</p></div></div>
+    <div class="card">
+      <h3>💌 Convite virtual</h3>
+      <p style="margin:0">Envie este link para os convidados. Eles digitam o nome, dizem quantos vão e o total aparece aqui.</p>
+      <div class="acoes">
+        <a class="btn" href="convite.html" target="_blank" rel="noopener">👀 Abrir convite</a>
+        <button class="btn sec" type="button" id="btnShareConvite">📤 Enviar convite</button>
+        <button class="btn sec" type="button" id="btnAtualizar">🔄 Atualizar</button>
+      </div>
+    </div>
+    <div id="rsvpBox"></div>
   </div>
 </section>
 
@@ -514,6 +547,7 @@ footer small{display:block;opacity:.9;font-weight:600;margin-top:6px}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="config.js"></script>
 <script>
 /* =========================================================
    ✏️  CONFIGURAÇÃO DA FESTA — edite aqui quando tiver as informações
@@ -680,6 +714,58 @@ function montarEquipe(){
   render();
 }
 
+/* ---------------- Confirmações (planilha) ---------------- */
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function carregarConfirmacoes(){
+  const box = $("#rsvpBox");
+  const url = (typeof RSVP_URL === "string") ? RSVP_URL.trim() : "";
+  if(!url){
+    box.innerHTML = `<p class="nota" style="margin-top:16px"><strong>Ainda não ativado:</strong> falta colocar o link da planilha no arquivo <code>config.js</code>. Até lá, o convite mostra “confirme com a mamãe”.</p>`;
+    return;
+  }
+  box.innerHTML = `<p class="nota info" style="margin-top:16px">Carregando confirmações…</p>`;
+  try{
+    const r = await (await fetch(url)).json();
+    if(!r.ok) throw 0;
+    const pl = (n,a,b) => n===1 ? a : b;
+    const lista = r.lista.slice().reverse().map(x => {
+      const t = x.adultos + x.criancas5 + x.maiores;
+      const partes = [];
+      if(x.adultos) partes.push(`${x.adultos} ${pl(x.adultos,"adulto","adultos")}`);
+      if(x.criancas5) partes.push(`${x.criancas5} ${pl(x.criancas5,"criança","crianças")} até 5 anos`);
+      if(x.maiores) partes.push(`${x.maiores} ${pl(x.maiores,"criança maior/adolescente","crianças maiores/adolescentes")}`);
+      return `<li><span>🌾</span><div><div class="n">${esc(x.nome)}</div><div class="q">${partes.join(" · ")}</div>${x.recado?`<div class="r">“${esc(x.recado)}”</div>`:""}</div><span class="tot">${t}</span></li>`;
+    }).join("");
+    const lembr = r.criancas5 > 30 ? `<p class="nota" style="margin-top:14px"><strong>Atenção:</strong> já são ${r.criancas5} crianças até 5 anos e há 30 lembrancinhas para elas (10 bolas + 20 pintinhos).</p>` :
+      `<p class="nota info" style="margin-top:14px"><strong>Bolas e pintinhos:</strong> ${r.criancas5} de 30 para crianças até 5 anos.</p>`;
+    box.innerHTML = `
+      <div class="tiles">
+        <div class="tile destaque"><b>${r.pessoas}</b><span>pessoas confirmadas</span></div>
+        <div class="tile"><b>${r.adultos}</b><span>adultos</span></div>
+        <div class="tile"><b>${r.criancas5}</b><span>crianças até 5 anos</span></div>
+        <div class="tile"><b>${r.maiores}</b><span>crianças maiores e adolescentes</span></div>
+      </div>
+      ${lembr}
+      <div class="card" style="margin-top:16px"><h3>📋 Lista de confirmados <span style="margin-left:auto;font-family:var(--sans);font-size:.85rem;color:var(--tinta-suave)">${r.confirmacoes} ${pl(r.confirmacoes,"confirmação","confirmações")}</span></h3>
+        ${lista ? `<ul class="convidados">${lista}</ul>` : `<p style="margin:0;color:var(--tinta-suave);font-weight:700">Ninguém confirmou ainda.</p>`}</div>`;
+  }catch(e){
+    box.innerHTML = `<p class="nota alerta" style="margin-top:16px">Não foi possível carregar as confirmações agora. Toque em “Atualizar” para tentar de novo.</p>`;
+  }
+}
+function montarConfirmacoes(){
+  $("#btnAtualizar").onclick = carregarConfirmacoes;
+  $("#btnShareConvite").onclick = async () => {
+    const url = new URL("convite.html", location.href).href;
+    const dados = {title:"Fazendinha do Emanuel · 1 aninho", text:"Você está convidado para o 1 aninho do Emanuel! 🐄 Confirme sua presença:", url};
+    try{
+      if(navigator.share) await navigator.share(dados);
+      else { await navigator.clipboard.writeText(url); toast("Link do convite copiado!"); }
+    }catch(e){}
+  };
+  carregarConfirmacoes();
+  setInterval(carregarConfirmacoes, 60000);
+}
+
 /* ---------------- Lightbox ---------------- */
 function montarLightbox(){
   const lb=$("#lightbox"), img=$("#lbImg"); let atual=0, x0=null;
@@ -715,7 +801,7 @@ function montarNav(){
   };
 }
 
-montarFesta(); montarListas(); montarChecks(); montarEquipe(); montarLightbox(); montarNav();
+montarFesta(); montarConfirmacoes(); montarListas(); montarChecks(); montarEquipe(); montarLightbox(); montarNav();
 </script>
 </body>
 </html>
