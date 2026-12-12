@@ -373,7 +373,7 @@ footer small{display:block;opacity:.9;font-weight:600;margin-top:6px}
     <div class="cab"><div class="num">🎟️</div><div><h2>Confirmações</h2><p>Quem já confirmou pelo convite virtual</p></div></div>
     <div class="card">
       <h3>💌 Convite virtual</h3>
-      <p style="margin:0">Envie este link para os convidados. Eles digitam o nome, dizem quantos vão e o total aparece aqui.</p>
+      <p style="margin:0">Envie este link para os convidados. Eles confirmam com o nome e a lista aparece aqui.</p>
       <div class="acoes">
         <a class="btn" href="convite.html" target="_blank" rel="noopener">👀 Abrir convite</a>
         <button class="btn sec" type="button" id="btnShareConvite">📤 Enviar convite</button>
@@ -728,25 +728,13 @@ async function carregarConfirmacoes(){
     const r = await (await fetch(url)).json();
     if(!r.ok) throw 0;
     const pl = (n,a,b) => n===1 ? a : b;
-    const lista = r.lista.slice().reverse().map(x => {
-      const t = x.adultos + x.criancas5 + x.maiores;
-      const partes = [];
-      if(x.adultos) partes.push(`${x.adultos} ${pl(x.adultos,"adulto","adultos")}`);
-      if(x.criancas5) partes.push(`${x.criancas5} ${pl(x.criancas5,"criança","crianças")} até 5 anos`);
-      if(x.maiores) partes.push(`${x.maiores} ${pl(x.maiores,"criança maior/adolescente","crianças maiores/adolescentes")}`);
-      return `<li><span>🌾</span><div><div class="n">${esc(x.nome)}</div><div class="q">${partes.join(" · ")}</div>${x.recado?`<div class="r">“${esc(x.recado)}”</div>`:""}</div><span class="tot">${t}</span></li>`;
-    }).join("");
-    const lembr = r.criancas5 > 30 ? `<p class="nota" style="margin-top:14px"><strong>Atenção:</strong> já são ${r.criancas5} crianças até 5 anos e há 30 lembrancinhas para elas (10 bolas + 20 pintinhos).</p>` :
-      `<p class="nota info" style="margin-top:14px"><strong>Bolas e pintinhos:</strong> ${r.criancas5} de 30 para crianças até 5 anos.</p>`;
+    const lista = r.lista.slice().reverse().map((x,k) =>
+      `<li><span>🌾</span><div><div class="n">${esc(x.nome)}</div>${x.recado?`<div class="r">“${esc(x.recado)}”</div>`:""}</div><span class="tot" style="font-size:1rem;color:var(--tinta-suave)">${r.lista.length-k}</span></li>`).join("");
     box.innerHTML = `
-      <div class="tiles">
-        <div class="tile destaque"><b>${r.pessoas}</b><span>pessoas confirmadas</span></div>
-        <div class="tile"><b>${r.adultos}</b><span>adultos</span></div>
-        <div class="tile"><b>${r.criancas5}</b><span>crianças até 5 anos</span></div>
-        <div class="tile"><b>${r.maiores}</b><span>crianças maiores e adolescentes</span></div>
+      <div class="tiles" style="grid-template-columns:1fr">
+        <div class="tile destaque"><b>${r.confirmacoes}</b><span>${pl(r.confirmacoes,"confirmado","confirmados")}</span></div>
       </div>
-      ${lembr}
-      <div class="card" style="margin-top:16px"><h3>📋 Lista de confirmados <span style="margin-left:auto;font-family:var(--sans);font-size:.85rem;color:var(--tinta-suave)">${r.confirmacoes} ${pl(r.confirmacoes,"confirmação","confirmações")}</span></h3>
+      <div class="card" style="margin-top:16px"><h3>📋 Lista de confirmados</h3>
         ${lista ? `<ul class="convidados">${lista}</ul>` : `<p style="margin:0;color:var(--tinta-suave);font-weight:700">Ninguém confirmou ainda.</p>`}</div>`;
   }catch(e){
     box.innerHTML = `<p class="nota alerta" style="margin-top:16px">Não foi possível carregar as confirmações agora. Toque em “Atualizar” para tentar de novo.</p>`;
