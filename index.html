@@ -653,9 +653,7 @@ function montarFesta(){
 
   const acoes = [];
   if(FESTA.mapa) acoes.push(`<a class="btn" href="${FESTA.mapa}" target="_blank" rel="noopener">🗺️ Como chegar</a>`);
-  if(FESTA.data) acoes.push(`<button class="btn sec" type="button" id="btnAgenda">📆 Salvar na agenda</button>`);
   $("#acoesFesta").innerHTML = acoes.join("");
-  if(FESTA.data) $("#btnAgenda").onclick = baixarICS;
 
   if(FESTA.data){
     const alvo = new Date(`${FESTA.data}T${FESTA.horario||"00:00"}:00`);
@@ -667,16 +665,6 @@ function montarFesta(){
     };
     tick(); setInterval(tick, 30000);
   }
-}
-function baixarICS(){
-  const d = FESTA.data.replace(/-/g,"");
-  const h = (FESTA.horario||"15:00").replace(":","")+"00";
-  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Fazendinha do Emanuel//PT","BEGIN:VEVENT",
-    "UID:fazendinha-emanuel-"+d+"@festa","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z",
-    "DTSTART:"+d+"T"+h,"SUMMARY:Fazendinha do Emanuel","LOCATION:"+(FESTA.local||""),"DESCRIPTION:Festa de aniversário do Emanuel","END:VEVENT","END:VCALENDAR"].join("\r\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
-  a.download = "fazendinha-do-emanuel.ics"; a.click();
 }
 
 /* ---------------- Listas ---------------- */
